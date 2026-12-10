@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-HK" data-ga-flow="off">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="app-version" content="20261210-210330" />
+<meta http-equiv="Cache-Control" content="no-cache" />
+<title data-i18n="title">平安是福大冒險</title>
+<link rel="stylesheet" href="style.css?v=20261210-210330" />
+</head>
+<body>
+<div id="app" data-ga-art-stage>
+  <header id="top" class="ga-hud" data-ga-hud>
+    <button id="homeBtn" class="iconbtn" type="button" aria-label="主頁">🏠</button>
+    <div id="stageName"></div>
+    <div id="bar"><i id="barFill"></i><span id="barTxt"></span></div>
+    <div id="hearts" aria-label="心心"></div>
+    <div id="stars">⭐ 0</div>
+  </header>
+  <section id="qbar"><button id="mascot" type="button" data-ga-action="wait" aria-label="安安打氣（休息一下）" data-e="🤖"></button><div id="qtext"></div><div id="src"></div></section>
+  <main id="main" data-ga-world-surface><div id="stage" data-ga-world data-ga-world-surface></div></main>
+  <footer id="answers"></footer>
+</div>
+<div id="home" class="screen">
+  <div class="homeBg" aria-hidden="true"></div>
+  <div class="homeCard">
+    <div class="homeBadge">五年級人文科・單元一</div>
+    <h1>平安是福<br><span>大冒險</span></h1>
+    <div class="homeGoal" data-ga-goal>🎯 目標：完成 13 關安全任務，學會預防意外和簡單急救！</div>
+    <div class="homeHero" aria-hidden="true"><span>🚑</span><span class="bob">🤖</span><span>🧯</span></div>
+    <div id="map"></div>
+    <div class="homeBtns">
+      <button id="startBtn" class="big go" type="button" data-ga-ui="start">▶ 開始遊戲</button>
+      <button id="contBtn" class="big alt" type="button" hidden>⏩ 繼續上次進度</button>
+    </div>
+    <div class="homeNote">❤️ 5 顆心｜心心用完就由第一關重新開始｜每題都標示課本 / 作業頁數</div>
+  </div>
+</div>
+<div id="overlay" hidden></div>
+<div id="toast" data-ga-feedback></div>
+<div id="fx" aria-hidden="true"></div>
+<div id="updNote" hidden>🔄 有新版本，完成這題後自動更新</div>
+<script src="ga-kernel.js?v=20261210-210330"></script>
+<script src="rules.js?v=20261210-210330"></script>
+<script src="main.js?v=20261210-210330"></script>
+</body>
+</html>
