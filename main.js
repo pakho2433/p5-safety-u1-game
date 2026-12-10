@@ -164,7 +164,7 @@
     const dimScene = !['spot', 'cross'].includes(k.t);
     stage.className = 'sc-' + sceneKey + (/crowd|queue/.test(sceneKey) ? ' dark' : '');
     if (k.t === 'spot' && A.SPOT[tkey]) setSpot(tkey); else setScene(sceneKey, dimScene);
-    if (S3 && S3.active) S3.set({ light: k.t === 'cross' && S.phase === 'task' ? ts.light : null });
+    if (S3 && S3.active) S3.set({ light: k.t === 'cross' && S.phase === 'task' ? ts.light : null, amber: k.t === 'cross' && ts.light === 'red' && ts.need - ts.ticks <= 1 });
     switch (k.t) {
       case 'mcq': {
         const order = S.mcq[`${S.stage}.${S.task}`];
