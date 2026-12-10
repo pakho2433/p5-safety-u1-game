@@ -6,6 +6,7 @@
   const $ = (s) => document.querySelector(s);
   const params = new URLSearchParams(location.search);
   const FAST = params.has('fast');
+  if (params.has('hot')) document.documentElement.classList.add('showhot');
   const VERSION = (document.querySelector('meta[name="app-version"]') || {}).content || 'dev';
   const SAVE = 'p5safety-u1-save';
   const stage = $('#stage'), answers = $('#answers'), overlay = $('#overlay'), home = $('#home');
@@ -14,6 +15,29 @@
   const A = window.GAME_ART;
   const S3 = window.Street3D;
   const gl3d = $('#gl3d');
+  // 簡潔向量圖示（取代表情符號）
+  const SV = (d, extra) => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" ${extra || ''}>${d}</svg>`;
+  const ICON = {
+    heart: SV('<path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.1C.9 8.6 2.7 4.5 6.6 4.5c2.2 0 3.7 1.3 4.4 2.6h2c.7-1.3 2.2-2.6 4.4-2.6 3.9 0 5.7 4.1 4.2 7.4C19.5 16.4 12 21 12 21z"/>'),
+    star: SV('<path fill="currentColor" d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6-4.9-4.6 6.6-.8z"/>'),
+    home: SV('<path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" d="M3 11l9-7 9 7M6 9.5V20h4.5v-6h3v6H18V9.5"/>'),
+    search: SV('<circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path stroke="currentColor" stroke-width="2.8" stroke-linecap="round" d="M15.5 15.5L21 21"/>'),
+    check: SV('<path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.5l5 5L19.5 7"/>'),
+    cross: SV('<path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/>'),
+    dice: SV('<rect x="3.5" y="3.5" width="17" height="17" rx="4" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="8.5" cy="8.5" r="1.6" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/>'),
+    play: SV('<path fill="currentColor" d="M7 4.5v15l12-7.5z"/>'),
+    next: SV('<path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M4 12h15M13 6l6 6-6 6"/>'),
+    retry: SV('<path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M19 12a7 7 0 1 1-2.1-5"/><path fill="currentColor" d="M20 3v6h-6z"/>'),
+    trophy: SV('<path fill="currentColor" d="M7 3h10v3h3.5v2.2c0 2.6-2 4.6-4.6 4.8A5 5 0 0 1 13 15.8V18h3.5v3h-9v-3H11v-2.2A5 5 0 0 1 8.1 13C5.5 12.8 3.5 10.8 3.5 8.2V6H7zm0 5H5.5v.2c0 1.4.8 2.5 1.9 2.9A6 6 0 0 1 7 9zm10 0v1c0 .7-.1 1.4-.4 2.1 1.1-.4 1.9-1.5 1.9-2.9V8z"/>'),
+    bulb: SV('<path fill="currentColor" d="M12 2.5a7 7 0 0 0-4 12.7V18h8v-2.8a7 7 0 0 0-4-12.7zM9 19.5h6V21a1.5 1.5 0 0 1-1.5 1.5h-3A1.5 1.5 0 0 1 9 21z"/>'),
+    book: SV('<path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5zM12 6.5v13"/>'),
+    pointer: SV('<path fill="currentColor" d="M9 2.5a1.8 1.8 0 0 1 1.8 1.8v6.3l5.6.9c1.5.3 2.4 1.7 2.1 3.2l-1.1 5.3a2.6 2.6 0 0 1-2.6 2H10a2.6 2.6 0 0 1-2.1-1.1L4 15.4a1.6 1.6 0 0 1 2.4-2.1l.8.8V4.3A1.8 1.8 0 0 1 9 2.5z"/>'),
+    pencil: SV('<path fill="currentColor" d="M3 17.3V21h3.7L18 9.7 14.3 6zM20.7 7a1 1 0 0 0 0-1.4l-2.3-2.3a1 1 0 0 0-1.4 0l-1.8 1.8 3.7 3.7z"/>'),
+    medal: SV('<path fill="currentColor" d="M7 2h4l1 4-2.5 3.3zM17 2h-4l-1 4 2.5 3.3z"/><circle cx="12" cy="15" r="6.5" fill="currentColor"/><path fill="#fff" d="M12 11.2l1.1 2.3 2.5.3-1.8 1.7.5 2.5-2.3-1.2-2.3 1.2.5-2.5-1.8-1.7 2.5-.3z"/>'),
+    broken: SV('<path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.1C.9 8.6 2.7 4.5 6.6 4.5c1.9 0 3.3 1 4.1 2.1L9.5 10l3 2-1.5 3 2.5-3.2-3-2 1.6-2.8c.8-.9 2-1.5 3.6-1.5 3.9 0 5.7 4.1 4.2 7.4C19.5 16.4 12 21 12 21z"/>'),
+  };
+  // 顯示時去掉卡片／標籤中的表情符號（文字內容不變）
+  const NOEMO = (t) => String(t).replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{2300}-\u{23FF}\u{FE0F}\u{200D}]/gu, '').replace(/^\s+/, '');
   const IMG = (n, cls, extra) => `<img class="${cls || ''}" src="${A.img(n)}" alt="" draggable="false" ${extra || ''}>`;
   try { fetch('assets/img/sizes.json').then((r) => r.json()).then((j) => { if (S3) S3.sizes(j); }); } catch (_) { /* ignore */ }
 
@@ -47,13 +71,14 @@
       o.connect(g).connect(actx.destination); o.start(t); o.stop(t + 0.32);
     } catch (_) { /* 沒有音效也可以玩 */ }
   }
-  function burst(x, y, chars) {
+  function burst(x, y) {
     if (FAST) return;
     const fx = $('#fx');
-    for (let i = 0; i < 14; i++) {
+    const cols = ['#ffd23f', '#3bceac', '#ee4266', '#5b8def', '#ff9f1c'];
+    for (let i = 0; i < 18; i++) {
       const e = document.createElement('i');
-      e.setAttribute('data-e', chars[i % chars.length]);
-      const a = (i / 14) * Math.PI * 2, d = 80 + Math.random() * 120;
+      e.style.background = cols[i % cols.length]; e.style.setProperty('--r', (Math.random() * 720 - 360) + 'deg');
+      const a = (i / 18) * Math.PI * 2, d = 80 + Math.random() * 120;
       e.style.left = x + 'px'; e.style.top = y + 'px';
       e.style.setProperty('--dx', Math.cos(a) * d + 'px'); e.style.setProperty('--dy', Math.sin(a) * d + 'px');
       fx.appendChild(e); setTimeout(() => e.remove(), 1000);
@@ -74,6 +99,7 @@
     const tall = h > 56.25 * u * 1.25;
     stage.style.width = (tall ? w : 100 * u) + 'px';
     stage.style.height = (tall ? Math.min(h, w * 1.05) : 56.25 * u) + 'px';
+    stage.style.setProperty('--sw', stage.offsetWidth + 'px'); stage.style.setProperty('--sh', stage.offsetHeight + 'px');
     if (gl3d) { gl3d.style.left = stage.offsetLeft + 'px'; gl3d.style.top = stage.offsetTop + 'px'; gl3d.style.width = stage.offsetWidth + 'px'; gl3d.style.height = stage.offsetHeight + 'px'; if (S3 && S3.active) S3.resize(); }
   }
   addEventListener('resize', () => { fit(); });
@@ -81,11 +107,19 @@
   // ---------- 場景裝飾 ----------
   // 場景：真實相片背景；交通場景用 Three.js 3D 街道
   function setScene(key, dim) {
+    stage.classList.remove('spotmode');
     const is3d = !!(A.THREE_D[key] && S3 && S3.show(gl3d));
     if (!is3d && S3) S3.hide();
     document.body.classList.toggle('gl-on', is3d);
     stage.style.backgroundImage = is3d ? 'none' : `url(${A.bg(key)})`;
     stage.classList.toggle('dim', !!dim);
+  }
+  // 「找一找」：整張真實相片（物件已在相中），熱點按相片比例定位，任何裝置都不會移位
+  function setSpot(tkey) {
+    if (S3) S3.hide();
+    document.body.classList.remove('gl-on');
+    stage.style.backgroundImage = `url(${A.spot(tkey)})`;
+    stage.classList.add('spotmode'); stage.classList.remove('dim');
   }
   function sceneHtml(key, dim) {
     return `<div class="layer a" data-ga-world-surface></div><div class="layer b ${dim ? 'shade' : ''}" data-ga-world-surface></div>`;
@@ -99,9 +133,9 @@
     $('#barFill').style.width = (100 * S.done / S.total) + '%';
     $('#barTxt').textContent = `${S.done} / ${S.total}`;
     let h = '';
-    for (let i = 0; i < S.maxHearts; i++) h += `<span class="${i < S.hearts ? '' : 'lost'} ${i === S.hearts && S.hearts < lastHearts ? 'pop' : ''}">❤️</span>`;
+    for (let i = 0; i < S.maxHearts; i++) h += `<span class="${i < S.hearts ? '' : 'lost'} ${i === S.hearts && S.hearts < lastHearts ? 'pop' : ''}">${ICON.heart}</span>`;
     $('#hearts').innerHTML = h;
-    $('#stars').textContent = `⭐ ${S.stars}`;
+    $('#stars').innerHTML = `${ICON.star}<b>${S.stars}</b>`;
   }
   function btn(html, action, cls, extra) {
     return `<button type="button" class="${cls}" data-ga-action="${action}" ${extra || ''}>${html}</button>`;
@@ -129,7 +163,7 @@
     let body = '', foot = '';
     const dimScene = !['spot', 'cross'].includes(k.t);
     stage.className = 'sc-' + sceneKey + (/crowd|queue/.test(sceneKey) ? ' dark' : '');
-    setScene(sceneKey, dimScene);
+    if (k.t === 'spot' && A.SPOT[tkey]) setSpot(tkey); else setScene(sceneKey, dimScene);
     if (S3 && S3.active) S3.set({ light: k.t === 'cross' && S.phase === 'task' ? ts.light : null });
     switch (k.t) {
       case 'mcq': {
@@ -142,25 +176,29 @@
         body = k.t === 'fill' ? picBlock(k) : `<div class="center"><div class="photo">${IMG('box')}</div></div>`;
         foot = ts.order.map((oi, i) => {
           const o = k.opts[oi];
-          const inner = k.t === 'pick2' ? `${A.BIN[o.e] ? IMG(A.BIN[o.e], 'optimg') : `<span style="font-size:1.8em">${o.e}</span>`}<span><b>${o.n}</b><br><small>${esc(o.d)}</small></span>` : esc(o);
+          const inner = k.t === 'pick2' ? `${A.BIN[o.e] ? IMG(A.BIN[o.e], 'optimg') : ''}<span><b>${o.n}</b><br><small>${esc(o.d)}</small></span>` : esc(o);
           return btn(inner, `opt-${i}`, (k.t === 'pick2' ? 'opt' : 'opt tile') + fbCls(S, i, oi === k.ans));
         }).join('');
         break;
       }
       case 'tf':
         body = picBlock(k);
-        foot = btn('✔ 正確', 'yes', 'tfbtn y') + btn('✘ 不正確', 'no', 'tfbtn n');
+        foot = btn(`${ICON.check} 正確`, 'yes', 'tfbtn y') + btn(`${ICON.cross} 不正確`, 'no', 'tfbtn n');
         break;
       case 'spot': {
-        const lay = A.LAYOUT[S.stage + '.' + S.task] || {};
-        body = k.items.map((it0, i) => {
-          const f = ts.found.includes(i);
-          const L2 = lay[it0.name]; const it = L2 ? Object.assign({}, it0, { x: L2[0], y: L2[1], s: L2[2] }) : it0;
-          const pic = A.ITEM[it.name];
-          return `<button type="button" class="item ${f ? 'found' : ''} ${it.steam ? 'steam' : ''} ${f ? '' : 'idle'}" data-d="${i}" style="left:${it.x}%;top:${it.y}%;--s:${it.s};animation-delay:-${(i * 0.7) % 2.5}s" ${f ? 'disabled' : `data-ga-action="spot-${i}"`} data-ga-world-object="item-${i}" aria-label="${esc(it.name)}">${pic ? IMG(pic, 'glyph sprite') : `<span class="glyph" data-e="${it.e}"></span>`}${it.label ? `<span class="lbl">${esc(it.label)}</span>` : ''}</button>`;
-        }).join('');
+        const hot = A.SPOT[tkey];
+        if (hot) {
+          const btns = k.items.map((it, i) => {
+            const f = ts.found.includes(i);
+            const b = hot[it.name] || [0, 0, 0, 0];
+            const lab = it.label ? NOEMO(it.label) : '';
+            const up = b[1] + b[3] > 84;
+            return `<button type="button" class="hot ${f ? 'found' : ''}" data-d="${i}" style="left:${b[0]}%;top:${b[1]}%;width:${b[2]}%;height:${b[3]}%" ${f ? 'disabled' : `data-ga-action="spot-${i}"`} data-ga-world-object="item-${i}" aria-label="${esc(it.name)}">${f ? `<span class="tick">${ICON.check}</span>` : ''}${lab ? `<span class="lbl ${up ? 'up' : ''}">${esc(lab)}</span>` : ''}</button>`;
+          }).join('');
+          body = `<div class="scenebox" style="background-image:url(${A.spot(tkey)})">${btns}</div>`;
+        }
         const need = k.items.filter((x) => x.target).length;
-        foot = `<div class="found-list">🔍 找到 ${ts.found.length} / ${need} ${ts.found.map((i) => `<span class="chip">✔ ${esc(k.items[i].name)}</span>`).join('')}</div>`;
+        foot = `<div class="found-list">${ICON.search} 找到 ${ts.found.length} / ${need} ${ts.found.map((i) => `<span class="chip">${ICON.check} ${esc(k.items[i].name)}</span>`).join('')}</div>`;
         break;
       }
       case 'order': {
@@ -177,14 +215,14 @@
       }
       case 'sort': {
         const ci = ts.order[Math.min(ts.i, ts.order.length - 1)];
-        body = `<div class="center"><div style="font-weight:900;font-size:calc(var(--u)*2.4)">第 ${Math.min(ts.i + 1, k.cards.length)} / ${k.cards.length} 張</div><div class="bigcard" key="${ci}">${esc(k.cards[ci][0])}</div></div>`;
-        foot = k.bins.map((b, j) => btn(`${A.BIN[b.e] ? IMG(A.BIN[b.e], 'binimg') : `<span>${b.e}</span>`}${esc(b.n)}`, `bin-${j}`, 'bin')).join('');
+        body = `<div class="center"><div style="font-weight:900;font-size:calc(var(--u)*2.4)">第 ${Math.min(ts.i + 1, k.cards.length)} / ${k.cards.length} 張</div><div class="bigcard" key="${ci}">${esc(NOEMO(k.cards[ci][0]))}</div></div>`;
+        foot = k.bins.map((b, j) => btn(`${A.BIN[b.e] ? IMG(A.BIN[b.e], 'binimg') : (/✅|✔/.test(b.e) ? `<span class="bico ok">${ICON.check}</span>` : /❌|✘|✖/.test(b.e) ? `<span class="bico no">${ICON.cross}</span>` : '')}${esc(NOEMO(b.n))}`, `bin-${j}`, 'bin')).join('');
         break;
       }
       case 'multi':
         body = picBlock(k);
-        foot = k.opts.map((o, i) => btn(`<span class="k">${ts.sel.includes(i) ? '✔' : L[i]}</span><span>${esc(o)}</span>`, `tog-${i}`, 'opt' + (ts.sel.includes(i) ? ' sel' : '') + (S.phase === 'feedback' && k.ans.includes(i) ? ' right' : ''))).join('') +
-          (ts.sel.length ? btn('✅ 確定', 'confirm', 'action blue') : '');
+        foot = k.opts.map((o, i) => btn(`<span class="k">${ts.sel.includes(i) ? ICON.check : L[i]}</span><span>${esc(o)}</span>`, `tog-${i}`, 'opt' + (ts.sel.includes(i) ? ' sel' : '') + (S.phase === 'feedback' && k.ans.includes(i) ? ' right' : ''))).join('') +
+          (ts.sel.length ? btn(`${ICON.check} 確定`, 'confirm', 'action blue') : '');
         break;
       case 'hold': body = holdArt(k, ts); foot = btn(holdLabel(k), 'hold', 'action', 'data-hold="1"'); break;
       case 'cross': {
@@ -195,10 +233,10 @@
         if (S.phase === 'task') tickTimer = setInterval(() => K.api.step('tick'), FAST ? 60 : 900);
         break;
       }
-      case 'board': body = boardArt(k, ts); foot = ts.pending !== null ? btn('✔ 正確', 'yes', 'tfbtn y') + btn('✘ 錯誤', 'no', 'tfbtn n') : btn('🎲 擲骰子', 'roll', 'action blue'); break;
+      case 'board': body = boardArt(k, ts); foot = ts.pending !== null ? btn(`${ICON.check} 正確`, 'yes', 'tfbtn y') + btn(`${ICON.cross} 錯誤`, 'no', 'tfbtn n') : btn(`${ICON.dice} 擲骰子`, 'roll', 'action blue'); break;
       case 'fix':
-        body = `<div class="center"><div class="sentence" style="line-height:1.4">${k.tokens.map((tk, i) => ts.phase === 0 ? btn(esc(tk), `tok-${i}`, 'tok') : `<span class="tok ${i === k.wrong ? 'circled' : ''}">${esc(tk)}</span>`).join('')}</div><div style="font-weight:900;font-size:calc(var(--u)*2.6)">${ts.phase === 0 ? '👆 點出錯誤的部分' : '✏️ 在下面選出正確的字詞'}</div></div>`;
-        foot = ts.phase === 0 ? '<div class="found-list">🔍 先在上面圈出錯處</div>' : ts.order.map((oi, i) => btn(esc(k.reps[oi]), `opt-${i}`, 'opt tile' + fbCls(S, i, oi === k.rep))).join('');
+        body = `<div class="center"><div class="sentence" style="line-height:1.4">${k.tokens.map((tk, i) => ts.phase === 0 ? btn(esc(tk), `tok-${i}`, 'tok') : `<span class="tok ${i === k.wrong ? 'circled' : ''}">${esc(tk)}</span>`).join('')}</div><div style="font-weight:900;font-size:calc(var(--u)*2.6)">${ts.phase === 0 ? `${ICON.pointer} 點出錯誤的部分` : `${ICON.pencil} 在下面選出正確的字詞`}</div></div>`;
+        foot = ts.phase === 0 ? `<div class="found-list">${ICON.search} 先在上面圈出錯處</div>` : ts.order.map((oi, i) => btn(esc(k.reps[oi]), `opt-${i}`, 'opt tile' + fbCls(S, i, oi === k.rep))).join('');
         break;
     }
     stage.innerHTML = sceneHtml(sceneKey, dimScene) + body;
@@ -207,8 +245,8 @@
     // flash
     if (S.flash && S.flash.n !== lastFlash && S.flash.n === S.turn - 1) {
       lastFlash = S.flash.n;
-      if (S.flash.bad) { beep(false); toast('💔 ' + (S.flash.msg || '再想想！'), true); $('#app').classList.remove('shakeAll'); void $('#app').offsetWidth; $('#app').classList.add('shakeAll'); }
-      else { beep(true); toast(S.flash.msg ? '✨ ' + S.flash.msg : '', false); }
+      if (S.flash.bad) { beep(false); toast(NOEMO(S.flash.msg || '再想想！'), true); $('#app').classList.remove('shakeAll'); void $('#app').offsetWidth; $('#app').classList.add('shakeAll'); }
+      else { beep(true); toast(S.flash.msg ? NOEMO(S.flash.msg) : '', false); }
     }
     lastHearts = S.hearts;
     if (S.phase === 'feedback') renderFeedback(S, k);
@@ -231,13 +269,14 @@
     if (k.kind === 'water') art = `<div class="photo hold ${holdTimer ? 'on' : ''}">${IMG('p_tap')}<div class="water ${holdTimer ? 'on' : ''}"></div></div>`;
     if (k.kind === 'nose') art = `<div class="photo hold ${ts.m ? 'calm' : ''}">${IMG(ts.m ? 'p_nose_pinch' : 'p_nose_boy')}</div>`;
     if (k.kind === 'warm') art = `<div class="photo hold">${IMG('p_warmup', ts.m % 2 ? 'flip' : '')}</div>`;
-    if (k.kind === 'crawl') art = `<div class="holdart crawl" style="background-image:url(${A.bg('building')})"><div class="smoke"></div>${IMG('fire_door', 'door')}${IMG('kid_crawl', 'kid', `style="left:${4 + pct * 0.7}%"`)}</div>`;
+    if (k.kind === 'crawl') art = `<div class="photo hold crawlcam">${IMG('p_crawl', '', `style="transform:scale(${(1 + pct * 0.0035).toFixed(3)});transform-origin:70% 45%"`)}<div class="smoke"></div></div>`;
     const shown = k.unit === '分鐘' ? `${ts.m} / ${k.goal} ${k.unit}` : `${ts.m} / ${k.goal} ${k.unit}`;
     return `<div class="center">${art}<div class="meter"><i style="width:${pct}%"></i><span>${shown}</span></div></div>`;
   }
   // 棋盤排法跟課本 p.16 一樣：1–5、10–6、11–15、20–16、21–25
   function cellPos(n) { const r = Math.floor((n - 1) / 5), c = (n - 1) % 5; return { r, c: r % 2 ? 4 - c : c }; }
   function dieFace(n) { const P = { 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] }[n]; let h = ''; for (let i = 0; i < 9; i++) h += `<b class="${P.includes(i) ? 'on' : ''}"></b>`; return `<span class="pips">${h}</span>`; }
+  const PAWN = '<svg viewBox="0 0 40 52" aria-hidden="true"><defs><radialGradient id="pg" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#7fb2ff"/><stop offset="1" stop-color="#1f4fd1"/></radialGradient></defs><ellipse cx="20" cy="48" rx="15" ry="3.5" fill="#0003"/><path d="M20 4a8 8 0 0 1 4.6 14.5L28 34l6 6v6H6v-6l6-6 3.4-15.5A8 8 0 0 1 20 4z" fill="url(#pg)" stroke="#123a9c" stroke-width="1.5"/></svg>';
   function boardArt(k, ts) {
     const cells = [];
     for (let r = 0; r < 5; r++) for (let c = 0; c < 5; c++) {
@@ -247,11 +286,11 @@
       cells.push(`<div class="cell ${A.BOARD[n] ? 'picc' : ''} ${done ? 'done' : ''}" style="--c:${color}">${A.BOARD[n] ? IMG(A.BOARD[n], 'cellimg') : ''}<em>${n}</em>${k.jumps[n] ? `<span class="jump">${k.jumps[n] > n ? '前進至' : '退回至'}${k.jumps[n]}</span>` : ''}${n === 1 ? '<span class="jump" style="color:#2a7">起點</span>' : ''}${n === k.size ? '<span class="jump" style="color:#e65">終點</span>' : ''}</div>`);
     }
     const p = cellPos(ts.pos);
-    const tok = `<span class="token" style="left:${(p.c + 0.5) * 20}%;top:${(p.r + 0.5) * 20}%">${IMG('boy_stand')}</span>`;
+    const tok = `<span class="token" style="left:${(p.c + 0.5) * 20}%;top:${(p.r + 0.5) * 20}%">${PAWN}</span>`;
     let pend = '';
     if (ts.pending !== null) {
       const s = k.stmts[k.qs[ts.pending]];
-      pend = `<div class="center" style="background:#1b1d2a88;z-index:5"><div class="bigcard">${A.BOARD[ts.pending] ? IMG(A.BOARD[ts.pending], 'stmtimg') : ''}<div>${esc(s[0])}</div><div style="font-size:.55em;margin-top:6px;color:#5b5bd6">📖 ${s[2]}｜這句正確嗎？</div></div></div>`;
+      pend = `<div class="center" style="background:#1b1d2a88;z-index:5"><div class="bigcard">${A.BOARD[ts.pending] ? IMG(A.BOARD[ts.pending], 'stmtimg') : ''}<div>${esc(s[0])}</div><div style="font-size:.55em;margin-top:6px;color:#5b5bd6">${ICON.book} ${s[2]}｜這句正確嗎？</div></div></div>`;
     }
     return `<div class="board">${cells.join('')}${tok}</div><div class="die ${ts.moves ? 'roll' : ''}" key="${ts.moves}">${dieFace(ts.die || 5)}</div><div class="legend">擲骰子前進<br>停在相片格<br>要判斷對錯<br>到達 25 過關</div>${pend}`;
   }
@@ -261,31 +300,31 @@
   function renderIntro(S, st) {
     stage.className = 'sc-' + st.scene; setScene(st.scene, false); if (S3 && S3.active) S3.set({ light: null }); stage.innerHTML = sceneHtml(st.scene, false); answers.innerHTML = '';
     $('#qtext').textContent = `${st.lesson}｜${st.name}`; $('#src').textContent = st.lesson;
-    showOverlay(`<div class="icp" style="background-image:url(${A.thumb(st.scene)})"></div><h2>第 ${S.stage + 1} 關：${esc(st.name)}</h2><p>${st.lesson}｜${st.tasks.length} 個任務</p>${btn('🚀 出發！', 'start-stage', 'big go')}`);
+    showOverlay(`<div class="icp" style="background-image:url(${A.thumb(st.scene)})"></div><h2>第 ${S.stage + 1} 關：${esc(st.name)}</h2><p>${st.lesson}｜${st.tasks.length} 個任務</p>${btn(`${ICON.play} 出發！`, 'start-stage', 'big go')}`);
     save();
   }
   function renderClear(S, st) {
     answers.innerHTML = '';
-    showOverlay(`<div class="icp" style="background-image:url(${A.thumb(st.scene)})"><span>🏆</span></div><h2>第 ${S.stage + 1} 關過關！</h2><p>${esc(st.name)}</p><p>⭐ ${S.stars}　❤️ 回復 1 顆心</p>${btn(S.stage + 1 >= C.length ? '🎉 看結果' : '➡️ 下一關', 'next', 'big go')}`);
-    if (!FAST) { const r = $('#stage').getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2, ['⭐', '🎉', '✨']); }
+    showOverlay(`<div class="icp" style="background-image:url(${A.thumb(st.scene)})"><span class="trophy">${ICON.trophy}</span></div><h2>第 ${S.stage + 1} 關過關！</h2><p>${esc(st.name)}</p><p class="iconline">${ICON.star} ${S.stars}　${ICON.heart} 回復 1 顆心</p>${btn(S.stage + 1 >= C.length ? `${ICON.trophy} 看結果` : `下一關 ${ICON.next}`, 'next', 'big go')}`);
+    if (!FAST) { const r = $('#stage').getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2); }
     save();
   }
   function renderFeedback(S, k) {
     const ok = S.fb && S.fb.ok;
     const rev = S.fb && S.fb.reveal ? `<p class="reveal">${ok ? '' : '正確答案：'}${esc(S.fb.reveal)}</p>` : '';
-    showOverlay(`<div class="ic">${ok ? '🎉' : '💡'}</div><h2>${ok ? '做得好！' : '記住啦！'}</h2>${rev}<p><span class="srcs">📖 ${esc(k.src)}</span></p>${btn(ok ? '➡️ 繼續' : '明白了，繼續', 'next', 'big ' + (ok ? 'go' : 'alt'))}`, ok ? '' : 'bad');
+    showOverlay(`<div class="ic ${ok ? 'ok' : 'tip'}">${ok ? ICON.check : ICON.bulb}</div><h2>${ok ? '做得好！' : '記住啦！'}</h2>${rev}<p><span class="srcs">${ICON.book} ${esc(k.src)}</span></p>${btn(ok ? `繼續 ${ICON.next}` : '明白了，繼續', 'next', 'big ' + (ok ? 'go' : 'alt'))}`, ok ? '' : 'bad');
     clearTimeout(autoTimer);
     if (ok) {
-      if (!FAST) { const r = $('#stage').getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 3, ['⭐', '✨', '💖']); }
+      if (!FAST) { const r = $('#stage').getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 3); }
       if (!params.has('noauto')) autoTimer = setTimeout(() => { if (K.S.phase === 'feedback') K.api.step('next'); }, FAST ? 30 : 1400);
     }
   }
   function renderEnd(status, S) {
     answers.innerHTML = '';
     if (status === 'won') {
-      showOverlay(`<div class="ic">🏅</div><h2>恭喜完成「平安是福大冒險」！</h2><p>⭐ ${S.stars} / ${S.total}　❤️ ${S.hearts}　得分 ${S.score}</p><p>平安是福，處處小心！</p><button type="button" class="big go" data-restart="1" data-ga-restart data-ga-ui="restart">🔁 再玩一次</button> <button type="button" class="big alt" data-home="1">🏠 主頁</button>`);
+      showOverlay(`<div class="ic ok">${ICON.trophy}</div><h2>恭喜完成「平安是福大冒險」！</h2><p class="iconline">${ICON.star} ${S.stars} / ${S.total}　${ICON.heart} ${S.hearts}　得分 ${S.score}</p><p>平安是福，處處小心！</p><button type="button" class="big go" data-restart="1" data-ga-restart data-ga-ui="restart">${ICON.retry} 再玩一次</button> <button type="button" class="big alt" data-home="1">${ICON.home} 主頁</button>`);
     } else {
-      showOverlay(`<div class="ic">💔</div><h2>Game Over</h2><p>心心用完了！要由第一關重新開始。</p><p>完成了 ${S.done} / ${S.total} 個任務</p><button type="button" class="big go" data-restart="1" data-ga-restart data-ga-ui="restart">🔁 由第一關重新開始</button>`, 'bad');
+      showOverlay(`<div class="ic tip">${ICON.broken}</div><h2>Game Over</h2><p>心心用完了！要由第一關重新開始。</p><p>完成了 ${S.done} / ${S.total} 個任務</p><button type="button" class="big go" data-restart="1" data-ga-restart data-ga-ui="restart">${ICON.retry} 由第一關重新開始</button>`, 'bad');
     }
     clearSave();
   }
