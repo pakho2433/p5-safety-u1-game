@@ -65,6 +65,10 @@
     const m = $('#main'); const w = m.clientWidth - 16, h = m.clientHeight - 8;
     const u = Math.max(2, Math.min(w / 100, h / 56.25));
     document.documentElement.style.setProperty('--u', u + 'px');
+    // 直向（iPad 直放／手機）時讓場景變高，填滿空間
+    const tall = h > 56.25 * u * 1.25;
+    stage.style.width = (tall ? w : 100 * u) + 'px';
+    stage.style.height = (tall ? Math.min(h, w * 1.05) : 56.25 * u) + 'px';
   }
   addEventListener('resize', () => { fit(); });
 
