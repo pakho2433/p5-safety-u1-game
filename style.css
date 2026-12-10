@@ -348,3 +348,6 @@ canvas.amb{position:absolute;left:0;top:0;pointer-events:none;z-index:2}
 .scenebox canvas.amb{border-radius:inherit}
 .ambHost{position:relative}
 .photo.ambHost canvas.amb{border-radius:12px}
+#bagBtn{position:fixed;right:calc(12px + env(safe-area-inset-right));top:calc(6px + env(safe-area-inset-top));z-index:17;height:44px;border:0;box-shadow:0 3px 0 #e6c79c}
+#top{padding-right:calc(104px + env(safe-area-inset-right))}
+@media (max-width:640px){#bagBtn{height:40px;padding:0 8px}#bagBtn span{display:none}#top{padding-right:calc(60px + env(safe-area-inset-right))}}

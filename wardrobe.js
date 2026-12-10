@@ -245,7 +245,7 @@
       const b = document.createElement('button'); b.id = 'bagBtn'; b.className = 'iconbtn'; b.type = 'button'; b.setAttribute('aria-label', '背包');
       b.innerHTML = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 5V4a3 3 0 0 1 6 0v1h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h3zm2 0h2V4a1 1 0 0 0-2 0v1zM7 11v2h10v-2H7z"/></svg><span>背包</span>';
       b.addEventListener('click', () => openPanel());
-      top.appendChild(b);
+      document.body.appendChild(b);
     }
     // 主頁：角色預覽 + 男女選擇 + 背包
     const card = document.querySelector('.homeCard');
