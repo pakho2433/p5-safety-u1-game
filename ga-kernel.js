@@ -184,8 +184,9 @@
     function render() {
       const entries = store.read();
       renderedLanguage = document.documentElement.lang;
-      const lang = /^zh/i.test(renderedLanguage) ? 'zh-CN' : 'en';
-      const [heading, won, lost, draw] = lang === 'zh-CN'
+      const hant = /^zh-(HK|TW|MO|Hant)/i.test(renderedLanguage);
+      const lang = hant ? 'zh-HK' : /^zh/i.test(renderedLanguage) ? 'zh-CN' : 'en';
+      const [heading, won, lost, draw] = hant ? ['最近五局', '完成', '未完成', '平局'] : lang === 'zh-CN'
         ? ['最近五局', '胜利', '失败', '平局']
         : ['Last five games', 'Win', 'Loss', 'Draw'];
       const outcomes = { won, lost, draw };

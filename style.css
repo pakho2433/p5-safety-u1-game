@@ -190,3 +190,4 @@ body.ov-open #stage .dec,body.ov-open #stage .item,body.ov-open #stage .center,b
 .item{min-width:52px;min-height:52px;display:flex;align-items:center;justify-content:center}
 .homeGoal{font-weight:900;font-size:clamp(16px,2.2vw,22px);margin:6px 0;color:#5b5bd6}
 @media (max-width:640px){#hearts{font-size:15px}#stars{font-size:14px}.iconbtn{width:40px;height:40px}}
+[data-ga-run-history]{inset:auto auto 96px 12px!important;border:0!important;border-radius:16px!important;background:#fffdf7!important;box-shadow:0 4px 0 #e7c895,0 6px 16px #0002!important;font-weight:700;font-size:15px;width:min(15rem,calc(100vw - 1.5rem))!important}
