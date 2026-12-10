@@ -111,7 +111,8 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:0}
 .homeBg::after{content:"";display:none;position:absolute;left:0;right:0;bottom:4%;text-align:center;font-size:7vmin;letter-spacing:2vmin;opacity:.9}
 .homeCard{position:relative;background:#fffdf7f2;border-radius:32px;padding:3vmin 4vmin;text-align:center;box-shadow:0 10px 0 #e7b77a,0 20px 40px #0003;width:min(92vw,760px);max-height:94vh;overflow:auto}
 .homeBadge{display:inline-block;background:#5b5bd6;color:#fff;border-radius:99px;padding:6px 16px;font-weight:900;font-size:clamp(14px,2vw,20px)}
-.homeCard h1{margin:1vmin 0;font-size:clamp(36px,8vmin,72px);line-height:1.05;color:#ff6b4a;text-shadow:0 4px 0 #ffd59a}
+#homeChar canvas.wdChar{height:min(24vh,170px)}
+.homeCard h1{margin:1vmin 0;font-size:clamp(34px,7vmin,66px);line-height:1.05;color:#ff6b4a;text-shadow:0 4px 0 #ffd59a}
 .homeCard h1 span{color:#3d7bf0;text-shadow:0 4px 0 #bfe0ff}
 .homeHero{font-size:clamp(40px,10vmin,90px);display:flex;justify-content:center;gap:4vmin}
 .bob{display:inline-block;animation:bob 2s ease-in-out infinite}
@@ -269,3 +270,81 @@ svg.ico{width:1em;height:1em;vertical-align:-.14em;flex:none;display:inline-bloc
 .photo.crawlcam img{transition:transform .3s ease-out}
 .photo.crawlcam .smoke{position:absolute;left:0;right:0;top:0;height:45%;border-radius:12px 12px 0 0;background:linear-gradient(#4a4a50cc,#5a5a6066 60%,#0000);animation:gas 3s ease-in-out infinite;pointer-events:none}
 .showhot .hot{outline:2px dashed #ff00ff;background:#ff00ff22}
+
+/* ---------- 角色造型／背包 ---------- */
+#bagBtn{display:flex;align-items:center;gap:4px;font-weight:800;font-size:15px;padding:0 10px;width:auto}
+#bagBtn span{line-height:1}
+#homeChar{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:14px;margin:2px 0}
+#homeChar canvas.wdChar{height:min(24vh,170px);width:auto;filter:drop-shadow(0 6px 10px #0003)}
+.homeCharSide{display:flex;flex-direction:column;align-items:center;gap:8px}
+.wdGender{display:flex;align-items:center;gap:6px;font-weight:800;color:#334;font-size:15px}
+.wdGender .gbtn{border:2px solid #c9d3e6;background:#fff;border-radius:999px;padding:4px 14px;font-weight:800;font-size:15px;cursor:pointer;color:#334}
+.wdGender .gbtn.on{background:#3b6fd8;border-color:#3b6fd8;color:#fff}
+.homeBag{border:0;border-radius:999px;background:#f3a712;color:#fff;font-weight:900;padding:6px 16px;font-size:15px;cursor:pointer;box-shadow:0 3px 0 #c27f05}
+#wardrobe{position:fixed;inset:0;z-index:60;background:#0b1220aa;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .18s;padding:10px}
+#wardrobe.show{opacity:1}
+#wardrobe[hidden]{display:none}
+.wdBox{background:#f6f8fc;border-radius:22px;width:min(980px,100%);height:min(720px,100%);display:flex;flex-direction:column;box-shadow:0 20px 60px #0008;overflow:hidden}
+.wdHead{display:flex;align-items:center;gap:12px;padding:12px 18px;background:linear-gradient(90deg,#3b6fd8,#5a8dee);color:#fff}
+.wdHead h2{margin:0;font-size:24px;display:flex;align-items:center;gap:8px}
+.wdHead .ico{width:26px;height:26px}
+.wdCount{margin-left:auto;font-weight:800;background:#ffffff33;border-radius:999px;padding:4px 12px}
+.wdClose{border:0;background:#ffffff33;color:#fff;border-radius:50%;width:38px;height:38px;font-size:20px;cursor:pointer}
+.wdBody{flex:1;display:flex;min-height:0}
+.wdPreview{flex:0 0 36%;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:10px 6px 12px;background:linear-gradient(#dfe8f7,#c9d6ee);overflow:hidden}
+.wdStageBg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 95%,#ffffffaa 0 28%,transparent 60%)}
+.wdPreview canvas.wdChar{position:relative;height:calc(100% - 44px);width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 8px 12px #0004)}
+.wdPreview .wdGender{position:relative;margin-top:6px}
+.wdRight{flex:1;display:flex;flex-direction:column;min-width:0;padding:12px}
+.wdTabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.wdTab{border:2px solid #d5ddec;background:#fff;border-radius:999px;padding:5px 12px;font-weight:800;font-size:15px;cursor:pointer;color:#334;display:flex;align-items:center;gap:5px}
+.wdTab i{font-style:normal;background:#3b6fd8;color:#fff;border-radius:999px;font-size:12px;padding:0 6px}
+.wdTab.on{background:#3b6fd8;border-color:#3b6fd8;color:#fff}
+.wdTab.on i{background:#fff;color:#3b6fd8}
+.wdGrid{flex:1;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;align-content:start}
+.wdItem{position:relative;border:3px solid #e1e6f0;background:#fff;border-radius:16px;padding:8px 6px 6px;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;font-weight:800;color:#334}
+.wdItem.on{border-color:#2fae5a;box-shadow:0 0 0 3px #2fae5a33}
+.wdItem.locked{cursor:default;background:#eef1f6;color:#8a93a6}
+.wdThumb{width:100%;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:10px;background:#f3f5f9}
+.wdIcon{max-width:92%;max-height:92%;object-fit:contain}
+.wdIcon.hair{max-width:none;max-height:none;width:260%;transform:translateY(62%)}
+.wdLock svg{width:38px;height:38px;color:#a3abbd}
+.wdName{font-size:14px;text-align:center;line-height:1.2}
+.wdOn{position:absolute;top:6px;right:6px;background:#2fae5a;color:#fff;font-size:12px;border-radius:999px;padding:1px 7px}
+.wdHint{margin-top:8px;color:#667;font-size:14px;font-weight:700}
+/* 過關獎勵 */
+.ov.clearov{max-width:min(720px,96%)}
+.reward{display:flex;align-items:center;justify-content:center;gap:16px;margin:8px 0 12px;background:linear-gradient(135deg,#fff7dc,#ffe9b0);border:3px solid #f3c34a;border-radius:18px;padding:10px 14px}
+.rwChar canvas.wdChar{height:min(34vh,250px);width:auto;filter:drop-shadow(0 6px 10px #0003)}
+.rwInfo{display:flex;flex-direction:column;align-items:center;gap:8px}
+.rwTag{background:#e5484d;color:#fff;font-weight:900;border-radius:999px;padding:3px 12px;font-size:15px}
+.rwItem{display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:8px 12px;box-shadow:0 3px 10px #0002}
+.rwItem img{width:72px;height:72px;object-fit:contain}
+.rwItem b{display:block;font-size:20px;color:#333}
+.rwItem small{color:#777;font-size:14px}
+.rwWear,.rwBag{border:0;border-radius:999px;padding:7px 18px;font-weight:900;font-size:16px;cursor:pointer;color:#fff}
+.rwWear{background:#2fae5a;box-shadow:0 3px 0 #1f7d3f}
+.rwWear:disabled{background:#8fc9a3;box-shadow:none}
+.rwBag{background:#3b6fd8;box-shadow:0 3px 0 #274e9e}
+@media (max-width:700px),(orientation:portrait) and (max-width:900px){
+  .wdBody{flex-direction:column}
+  .wdPreview{flex:0 0 42%}
+  .wdPreview canvas.wdChar{height:calc(100% - 40px)}
+  .reward{gap:8px;padding:8px}
+  .rwChar canvas.wdChar{height:min(26vh,190px)}
+}
+@media (max-width:700px),(orientation:portrait) and (max-width:900px){
+  #homeChar canvas.wdChar{height:min(15vh,120px)}
+  .homeCard h1{font-size:clamp(30px,5.6vh,48px)}
+  #map span{padding:4px 7px}
+  #map span img{width:38px;height:22px}
+  #map{gap:6px;margin:1vmin 0}
+}
+@media (max-height:900px) and (max-width:700px){
+  #homeChar canvas.wdChar{height:min(13vh,110px)}
+}
+/* 場景動態畫布 */
+canvas.amb{position:absolute;left:0;top:0;pointer-events:none;z-index:2}
+.scenebox canvas.amb{border-radius:inherit}
+.ambHost{position:relative}
+.photo.ambHost canvas.amb{border-radius:12px}

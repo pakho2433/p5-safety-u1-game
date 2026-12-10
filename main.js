@@ -305,7 +305,7 @@
   }
   function renderClear(S, st) {
     answers.innerHTML = '';
-    showOverlay(`<div class="icp" style="background-image:url(${A.thumb(st.scene)})"><span class="trophy">${ICON.trophy}</span></div><h2>第 ${S.stage + 1} 關過關！</h2><p>${esc(st.name)}</p><p class="iconline">${ICON.star} ${S.stars}　${ICON.heart} 回復 1 顆心</p>${btn(S.stage + 1 >= C.length ? `${ICON.trophy} 看結果` : `下一關 ${ICON.next}`, 'next', 'big go')}`);
+    showOverlay(`<div class="icp" style="background-image:url(${A.thumb(st.scene)})"><span class="trophy">${ICON.trophy}</span></div><h2>第 ${S.stage + 1} 關過關！</h2><p>${esc(st.name)}</p><p class="iconline">${ICON.star} ${S.stars}　${ICON.heart} 回復 1 顆心</p>${window.Wardrobe ? Wardrobe.rewardHtml(S.stage) : ''}${btn(S.stage + 1 >= C.length ? `${ICON.trophy} 看結果` : `下一關 ${ICON.next}`, 'next', 'big go')}`, 'clearov');
     if (!FAST) { const r = $('#stage').getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2); }
     save();
   }
