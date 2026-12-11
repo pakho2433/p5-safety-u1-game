@@ -122,10 +122,10 @@
       }
       case 'crawl': {
         const c = t * 3.4, s = Math.sin(c);
-        P.lean = 84; P.head = -52;
-        P.nua = 62 + s * 6; P.nfa = 150;                // 濕毛巾掩口鼻
-        P.fua = 14 + s * 18; P.ffa = P.fua - 2;          // 另一隻手撐地爬
-        P.nth = 6 - s * 22; P.nsh = -88 - s * 4; P.fth = 6 + s * 22; P.fsh = -88 + s * 4;
+        P.lean = 92; P.head = -14;
+        P.nua = 70 + s * 4; P.nfa = 135;                // 濕毛巾掩口鼻
+        P.fua = 8 + s * 34; P.ffa = P.fua - 2;           // 另一隻手向前撐地、左右交替爬
+        P.nth = 8 - s * 24; P.nsh = -90 - s * 4; P.fth = 8 + s * 24; P.fsh = -90 + s * 4;
         P.ground = 'all'; P.xs = 0.12 + ((t * 0.03) % 0.7); P.dir = 1; P.props.push('towel', 'smoke'); break;
       }
       case 'point': {
