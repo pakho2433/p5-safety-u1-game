@@ -20,7 +20,7 @@
     '9.0': 'point', '9.1': 'carry', '9.2': 'carry', '9.3': 'carry', '9.4': 'carry',
     '10.0': 'rail', '10.1': 'rail',
     '11.0': 'walk', '11.1': 'walk', '11.2': 'point', '11.3': 'walk', '11.4': 'point', '11.5': 'wave', '11.6': 'walk', '11.7': 'phone', '11.8': 'walk',
-    '12.0': 'phone', '12.1': 'phone', '12.2': 'sort', '12.3': 'think', '12.4': 'hide', '12.5': 'sos', '12.6': 'shout', '12.7': 'thank',
+    '12.0': 'phone', '12.1': 'call', '12.2': 'sort', '12.3': 'think', '12.4': 'hide', '12.5': 'sos', '12.6': 'shout', '12.7': 'thank',
   };
   const BIG = { wash: 1, nose: 1, warm: 1, crawl: 1 };
   const WALKERS = { walk: 1, cross: 1, run: 1, curb: 1 };
@@ -161,6 +161,10 @@
         const w = Math.sin(t * 3); P.head = 16;
         P.fua = 40; P.ffa = 70; P.nua = 30 + w * 8; P.nfa = 60 + w * 18; P.props.push('glove'); break;
       }
+      case 'call': {   // 模擬報警：一手拿電話貼耳、另一手伸指數步驟，邊講邊點頭
+        const g = Math.sin(t * 2.4); P.head = 4 + g * 6; P.nua = 18; P.nfa = 170;
+        P.fua = 60 + g * 8; P.ffa = 95 + Math.abs(g) * 40; P.props.push('phone'); break;
+      }
       case 'phone': {
         const tk = Math.sin(t * 6) > 0; P.head = tk ? 4 : -2;
         P.nua = 18; P.nfa = 170; P.fua = 30 + Math.sin(t * 2) * 25; P.ffa = 70 + Math.sin(t * 2) * 30; P.props.push('phone');
@@ -209,30 +213,30 @@
         const sq = 1 - p; P.nth = 20 + sq * 70; P.nsh = P.nth - sq * 120; P.fth = 14 + sq * 70; P.fsh = P.fth - sq * 120;
         P.lean = 8 + sq * 10; P.head = 4; P.nua = 10 + sq * 30; P.nfa = 40 + sq * 40; P.fua = P.nua - 4; P.ffa = P.nfa; P.props.push('box'); break;
       }
-      case 'sort': {   // 把卡片分類：雙手在身前左右交替放卡
-        const w = Math.sin(t * 2.2); P.lean = 14; P.head = 22;
-        P.nua = 38 + w * 12; P.nfa = 78 + w * 10; P.fua = 38 - w * 12; P.ffa = 78 - w * 10; P.turn = w * 12; break;
+      case 'sort': {   // 把卡片分類：一手拿卡、另一手指向分類位置，身體左右扭動
+        const w = Math.sin(t * 2.2); P.lean = 18; P.head = 26; P.turn = w * 25;
+        P.nua = 70 + w * 30; P.nfa = 100 + w * 20; P.fua = 30; P.ffa = 75 - w * 20; P.props.push('card'); break;
       }
-      case 'think': {  // 托住下巴、歪頭想
-        const w = Math.sin(t * 1.3); P.head = 6 + w * 7; P.turn = w * 18;
-        P.nua = 34; P.nfa = 168; P.fua = 24; P.ffa = 92; P.lean = 2; break;
+      case 'think': {  // 托住下巴、歪頭、另一手食指向上（有主意）＋問號
+        const w = Math.sin(t * 1.3); P.head = 12 + w * 6; P.turn = w * 20; P.lean = 4;
+        P.nua = 30; P.nfa = 170; P.fua = 20; P.ffa = 100; P.props.push('qmark'); break;
       }
-      case 'hide': {   // 閃、避、求：蹲低、雙手護頭，再抬頭張望
-        const p = (1 - Math.cos(t * 1.1)) / 2, sq = 1 - p * 0.55;
-        P.nth = 20 + sq * 62; P.nsh = P.nth - sq * 110; P.fth = 14 + sq * 62; P.fsh = P.fth - sq * 110;
-        P.lean = 10 + sq * 26; P.head = 10 - p * 22; P.nua = 122 + sq * 10; P.nfa = 168; P.fua = 118 + sq * 10; P.ffa = 164; break;
+      case 'hide': {   // 閃、避、求：蹲低、縮埋身、雙手護頭
+        const p = (1 - Math.cos(t * 1.1)) / 2, sq = 1 - p * 0.35;
+        P.nth = 20 + sq * 66; P.nsh = P.nth - sq * 115; P.fth = 14 + sq * 66; P.fsh = P.fth - sq * 115;
+        P.lean = 12 + sq * 34; P.head = 22; P.nua = 125; P.nfa = 196; P.fua = 120; P.ffa = 192; P.ground = 'feet'; break;
       }
-      case 'sos': {    // 手機一鍵求助：雙手拿手機，拇指按
-        const tap = Math.sin(t * 5) > 0.3 ? 1 : 0; P.head = 16; P.lean = 5;
-        P.nua = 38; P.nfa = 92 + tap * 4; P.fua = 44; P.ffa = 98 - tap * 10; P.props.push('phone'); break;
+      case 'sos': {    // 手機一鍵求助：雙手拿手機舉到面前，拇指按，紅色求救圈擴散
+        const tap = Math.sin(t * 5) > 0.3 ? 1 : 0; P.head = 14; P.lean = 6;
+        P.nua = 52; P.nfa = 118 + tap * 4; P.fua = 58; P.ffa = 124 - tap * 10; P.props.push('phone', 'ring'); break;
       }
-      case 'shout': {  // 一手圍嘴大聲叫、一手揮動叫大人
-        const w = Math.sin(t * 6) * 16, b = Math.max(0, Math.sin(t * 2.4));
-        P.nua = 160; P.nfa = 175 + w; P.fua = 34; P.ffa = 168; P.head = -8 - b * 6; P.lean = -2 + b * 3; break;
+      case 'shout': {  // 一手圍嘴大聲叫、一手高舉揮動叫大人
+        const w = Math.sin(t * 6) * 18, b = Math.max(0, Math.sin(t * 2.4));
+        P.nua = 165; P.nfa = 180 + w; P.fua = 36; P.ffa = 172; P.head = -14 - b * 6; P.lean = -6 + b * 4; P.props.push('exmark'); break;
       }
-      case 'thank': {  // 雙手合十（放胸前）鞠躬道謝
-        const b = Math.max(0, Math.sin(t * 1.5)); P.lean = 4 + b * 24; P.head = 6 + b * 10;
-        P.nua = 28; P.nfa = 108; P.fua = 28; P.ffa = 108; break;
+      case 'thank': {  // 雙手合十放胸前、鞠躬道謝＋心
+        const b = Math.max(0, Math.sin(t * 1.5)); P.lean = 14 + b * 26; P.head = 12 + b * 12;
+        P.nua = 28; P.nfa = 112; P.fua = 28; P.ffa = 112; P.props.push('heart'); break;
       }
       case 'wave': {
         const w = Math.sin(t * 7) * 18; P.nua = 160; P.nfa = 175 + w; P.head = -6; break;
