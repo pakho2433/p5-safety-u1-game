@@ -151,6 +151,7 @@
     const k = st.tasks[S.task];
     if (status !== 'playing' || S.phase !== 'intro') renderIntro.k = null;
     if (status !== 'playing' || S.phase !== 'clear') renderClear.k = null;
+    if ((status !== 'playing' || S.phase === 'intro' || S.phase === 'clear') && window.Actor) window.Actor.hide();
     if (status !== 'playing') return renderEnd(status, S);
     if (S.phase === 'intro') return renderIntro(S, st);
     if (S.phase === 'clear') return renderClear(S, st);
@@ -167,6 +168,7 @@
     const dimScene = !['spot', 'cross'].includes(k.t);
     stage.className = 'sc-' + sceneKey + (/crowd|queue/.test(sceneKey) ? ' dark' : '');
     if (k.t === 'spot' && A.SPOT[tkey]) setSpot(tkey); else setScene(sceneKey, dimScene);
+    if (window.Actor) { if (k.t === 'cross') window.Actor.hide(); else window.Actor.set(tkey, k); }
     if (S3 && S3.active) S3.set({ light: k.t === 'cross' && S.phase === 'task' ? ts.light : null, amber: k.t === 'cross' && ts.light === 'red' && ts.need - ts.ticks <= 1 });
     switch (k.t) {
       case 'mcq': {
@@ -243,12 +245,13 @@
         break;
     }
     stage.innerHTML = sceneHtml(sceneKey, dimScene) + body;
+    if (window.Actor && k.t !== 'cross') window.Actor.set(tkey, k);
     answers.innerHTML = foot;
     fit();
     // flash
     if (S.flash && S.flash.n !== lastFlash && S.flash.n === S.turn - 1) {
       lastFlash = S.flash.n;
-      if (CT() && S.phase !== 'feedback') CT().react(S.flash.bad ? 'oops' : 'cheer');
+      if (CT() && S.phase !== 'feedback') CT().react(S.flash.bad ? 'oops' : 'cheer'); if (window.Actor) window.Actor.react(S.flash.bad ? 'oops' : 'cheer');
       if (S.flash.bad) { beep(false); toast(NOEMO(S.flash.msg || '再想想！'), true); $('#app').classList.remove('shakeAll'); void $('#app').offsetWidth; $('#app').classList.add('shakeAll'); }
       else { beep(true); toast(S.flash.msg ? NOEMO(S.flash.msg) : '', false); }
     }

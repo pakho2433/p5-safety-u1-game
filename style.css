@@ -493,3 +493,11 @@ canvas.amb{position:absolute;left:0;top:0;pointer-events:none;z-index:2}
 .introov .introChar{right:8px}
 .buddy.onR{left:auto;right:1.2%}
 #stage > .buddy{z-index:4;pointer-events:none}
+
+/* 真人動作角色層 */
+#stage canvas.actor{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+body.actor-on #stage .buddy{display:none!important}
+body.actor-big #stage .photo.hold{background:transparent!important;box-shadow:none!important;border:0!important}
+body.actor-big #stage .photo.hold img,body.actor-big #stage .photo.hold .water,body.actor-big #stage .photo.hold .smoke{visibility:hidden}
+body.actor-big #stage .center{justify-content:flex-start}
+body.ov-open #stage canvas.actor{visibility:hidden}
