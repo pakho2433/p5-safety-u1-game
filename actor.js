@@ -13,17 +13,18 @@
     '2.0': 'gloves', '2.1': 'bandage', '2.2': 'ice', '2.3': 'bandage', '2.4': 'ice', '2.5': 'ice',
     '3.0': 'point', '3.1': 'point', '3.2': 'point', '3.3': 'walk', '3.4': 'run', '3.5': 'run', '3.6': 'pour', '3.7': 'pour', '3.8': 'scissors', '3.9': 'scissors',
     '4.0': 'listen', '4.1': 'warm', '4.2': 'warm', '4.3': 'raise', '4.4': 'listen', '4.5': 'stretch', '4.6': 'stretch', '4.7': 'run',
-    '5.0': 'cross', '5.1': 'cross', '5.2': 'rail', '5.3': 'rail', '5.4': 'cross', '5.5': 'cross', '5.6': 'cross', '5.7': 'cross', '5.8': 'seatbelt',
+    '5.0': 'curb', '5.1': 'cross', '5.2': 'rail', '5.3': 'rail', '5.4': 'cross', '5.5': 'cross', '5.6': 'cross', '5.7': 'cross', '5.8': 'seatbelt',
     '6.0': 'point', '6.1': 'point', '6.2': 'point', '6.3': 'towel', '6.4': 'crawl', '6.5': 'crawl', '6.6': 'crawl', '6.7': 'crawl',
     '7.0': 'window', '7.1': 'window', '7.2': 'window', '7.3': 'cover', '7.4': 'point',
     '8.0': 'gloves', '8.1': 'stick', '8.2': 'stick', '8.3': 'phone', '8.4': 'stick',
     '9.0': 'point', '9.1': 'carry', '9.2': 'carry', '9.3': 'carry', '9.4': 'carry',
     '10.0': 'rail', '10.1': 'rail',
     '11.0': 'walk', '11.1': 'walk', '11.2': 'point', '11.3': 'walk', '11.4': 'point', '11.5': 'wave', '11.6': 'walk', '11.7': 'phone', '11.8': 'walk',
-    '12.0': 'phone', '12.1': 'phone', '12.2': 'phone', '12.3': 'phone', '12.4': 'phone', '12.5': 'phone', '12.6': 'phone', '12.7': 'phone',
+    '12.0': 'phone', '12.1': 'phone', '12.2': 'sort', '12.3': 'think', '12.4': 'hide', '12.5': 'sos', '12.6': 'shout', '12.7': 'thank',
   };
   const BIG = { wash: 1, nose: 1, warm: 1, crawl: 1 };
-  const WALKERS = { walk: 1, cross: 1, run: 1 };
+  const WALKERS = { walk: 1, cross: 1, run: 1, curb: 1 };
+  const CX = { pos: 0.2, from: 0.2, to: 0.2, t0: -99, dir: 1, key: '' };
   let cv = null, ctx = null, act = 'idle', key = '', t0 = performance.now(), react = null, hold = false, raf = 0;
 
   function ensure() {
@@ -36,7 +37,7 @@
   function set(tkey, k) {
     ensure();
     const a = (k && k.t === 'hold') ? ({ water: 'wash', nose: 'nose', warm: 'warm', crawl: 'crawl' }[k.kind]) : (MAP[tkey] || 'listen');
-    if (tkey !== key) { key = tkey; t0 = performance.now(); }
+    if (tkey !== key) { key = tkey; t0 = performance.now(); CX.pos = CX.from = CX.to = 0.2; CX.t0 = -99; CX.dir = 1; }
     act = a;
     document.body.classList.toggle('actor-big', !!BIG[a] && k && k.t === 'hold');
     // 角色站在畫面左邊；題目卡、排序格、相片移到右邊，避免遮住
@@ -49,7 +50,7 @@
   // 角色在畫面中的大小及位置：避開進度條、答案卡
   function layout(big, w, h) {
     const side = document.body.classList.contains('actor-side');
-    const o = { frac: big ? 0.68 : (side ? 0.6 : 0.52) };
+    const o = { frac: big ? 0.68 : (side ? 0.6 : (act === 'curb' ? 0.66 : 0.52)) };
     if (big) {
       // 大動作畫面：角色站在進度條下面，不重疊
       const sr = stage.getBoundingClientRect(); const bar = stage.querySelector('.meter');
@@ -94,6 +95,18 @@
         P.xs = fw ? 0.08 + u * span : 0.92 - (u - 1) * span; P.dir = fw ? 1 : -1;
         walkCycle(P, t * 5.2, 26, false);
         if (a === 'cross') { P.head = Math.sin(t * 0.9) > 0.6 ? 18 : 0; P.turn = Math.sin(t * 0.9) > 0.6 ? 55 * Math.sign(Math.sin(t * 0.45)) : 0; }
+        break;
+      }
+      case 'curb': {   // 等綠燈：企喺路邊左右望；綠燈過馬路時橫過畫面行過去
+        const el = (performance.now() - CX.t0) / 1000, DUR = 2.6;
+        if (el >= 0 && el < DUR) {
+          const u = el / DUR, e = u * u * (3 - 2 * u);
+          P.xs = CX.from + (CX.to - CX.from) * e; P.dir = CX.dir; CX.pos = P.xs;
+          walkCycle(P, t * 6, 26, false); P.lean = 4;
+        } else {
+          P.xs = CX.pos = CX.to; P.dir = CX.dir;
+          const lk = Math.sin(t * 0.8); P.head = Math.abs(lk) > 0.55 ? 14 : 0; P.turn = Math.abs(lk) > 0.55 ? 55 * Math.sign(lk) : 0;
+        }
         break;
       }
       case 'run': {
@@ -195,6 +208,31 @@
         const p = (1 - Math.cos(t * 1.3)) / 2;          // 0 蹲下 → 1 站起
         const sq = 1 - p; P.nth = 20 + sq * 70; P.nsh = P.nth - sq * 120; P.fth = 14 + sq * 70; P.fsh = P.fth - sq * 120;
         P.lean = 8 + sq * 10; P.head = 4; P.nua = 10 + sq * 30; P.nfa = 40 + sq * 40; P.fua = P.nua - 4; P.ffa = P.nfa; P.props.push('box'); break;
+      }
+      case 'sort': {   // 把卡片分類：雙手在身前左右交替放卡
+        const w = Math.sin(t * 2.2); P.lean = 14; P.head = 22;
+        P.nua = 38 + w * 12; P.nfa = 78 + w * 10; P.fua = 38 - w * 12; P.ffa = 78 - w * 10; P.turn = w * 12; break;
+      }
+      case 'think': {  // 托住下巴、歪頭想
+        const w = Math.sin(t * 1.3); P.head = 6 + w * 7; P.turn = w * 18;
+        P.nua = 34; P.nfa = 168; P.fua = 24; P.ffa = 92; P.lean = 2; break;
+      }
+      case 'hide': {   // 閃、避、求：蹲低、雙手護頭，再抬頭張望
+        const p = (1 - Math.cos(t * 1.1)) / 2, sq = 1 - p * 0.55;
+        P.nth = 20 + sq * 62; P.nsh = P.nth - sq * 110; P.fth = 14 + sq * 62; P.fsh = P.fth - sq * 110;
+        P.lean = 10 + sq * 26; P.head = 10 - p * 22; P.nua = 122 + sq * 10; P.nfa = 168; P.fua = 118 + sq * 10; P.ffa = 164; break;
+      }
+      case 'sos': {    // 手機一鍵求助：雙手拿手機，拇指按
+        const tap = Math.sin(t * 5) > 0.3 ? 1 : 0; P.head = 16; P.lean = 5;
+        P.nua = 38; P.nfa = 92 + tap * 4; P.fua = 44; P.ffa = 98 - tap * 10; P.props.push('phone'); break;
+      }
+      case 'shout': {  // 一手圍嘴大聲叫、一手揮動叫大人
+        const w = Math.sin(t * 6) * 16, b = Math.max(0, Math.sin(t * 2.4));
+        P.nua = 160; P.nfa = 175 + w; P.fua = 34; P.ffa = 168; P.head = -8 - b * 6; P.lean = -2 + b * 3; break;
+      }
+      case 'thank': {  // 雙手合十（放胸前）鞠躬道謝
+        const b = Math.max(0, Math.sin(t * 1.5)); P.lean = 4 + b * 24; P.head = 6 + b * 10;
+        P.nua = 28; P.nfa = 108; P.fua = 28; P.ffa = 108; break;
       }
       case 'wave': {
         const w = Math.sin(t * 7) * 18; P.nua = 160; P.nfa = 175 + w; P.head = -6; break;
@@ -382,6 +420,7 @@
   setTimeout(() => { try { if (window.Actor3D) window.Actor3D.preload((window.Wardrobe && window.Wardrobe.gender()) || 'boy'); } catch (_) { /* ignore */ } }, 800);
   window.Actor = {
     set, hide, MAP,
+    crossGo() { CX.from = CX.pos; CX.to = CX.pos < 0.5 ? 0.8 : 0.2; CX.dir = CX.to > CX.from ? 1 : -1; CX.t0 = performance.now(); },
     react(m) { react = { m, t: performance.now() }; },
     act: () => act,
   };

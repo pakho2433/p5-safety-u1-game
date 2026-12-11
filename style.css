@@ -513,3 +513,10 @@ body.actor-big #stage .center{padding-top:calc(var(--u)*2.2)}
 body.actor-walk #stage .center{justify-content:flex-start;padding-top:calc(var(--u)*2.2)}
 /* 飛行棋：說明卡放左上角，唔好被角色遮住 */
 body.actor-on #stage .legend{top:calc(var(--u)*2);transform:none;width:calc(var(--u)*17);font-size:calc(var(--u)*1.9);padding:calc(var(--u)*.9)}
+/* 行／跑／過馬路：相片與對白縮細並貼近頂部，角色在下面跑動時不會被遮住 */
+body.actor-walk #stage .photo img{max-height:calc(var(--u)*13.5);max-width:calc(var(--u)*34)}
+body.actor-walk #stage .photo{padding:calc(var(--u)*.5)}
+body.actor-walk #stage .center{gap:calc(var(--u)*.6)}
+body.actor-walk #stage .say{font-size:calc(var(--u)*2.7);padding:calc(var(--u)*.8) calc(var(--u)*2)}
+body.actor-walk #stage .say::after{display:none}
+body.actor-walk #stage .pic{font-size:calc(var(--u)*9)}

@@ -168,7 +168,7 @@
     const dimScene = !['spot', 'cross'].includes(k.t);
     stage.className = 'sc-' + sceneKey + (/crowd|queue/.test(sceneKey) ? ' dark' : '');
     if (k.t === 'spot' && A.SPOT[tkey]) setSpot(tkey); else setScene(sceneKey, dimScene);
-    if (window.Actor) { if (k.t === 'cross') window.Actor.hide(); else window.Actor.set(tkey, k); }
+    if (window.Actor) window.Actor.set(tkey, k);
     if (S3 && S3.active) S3.set({ light: k.t === 'cross' && S.phase === 'task' ? ts.light : null, amber: k.t === 'cross' && ts.light === 'red' && ts.need - ts.ticks <= 1 });
     switch (k.t) {
       case 'mcq': {
@@ -234,7 +234,7 @@
         const g = ts.light === 'green';
         body = `<div class="light"><i class="r ${g ? '' : 'on'}">${MAN_STAND}</i><i class="g ${g ? 'on' : ''}">${MAN_WALK}</i></div><div class="center" style="justify-content:flex-start"><div class="bigcard glass" style="font-size:calc(var(--u)*3)">成功過馬路：${ts.round} / ${k.rounds}</div></div>`;
         foot = btn('過馬路！', 'go', 'action');
-        if (S.flash && !S.flash.bad && S.flash.n === S.turn - 1 && S.flash.n !== render.kidN && S3) { render.kidN = S.flash.n; S3.kidCross(); }
+        if (S.flash && !S.flash.bad && S.flash.n === S.turn - 1 && S.flash.n !== render.kidN && S3) { render.kidN = S.flash.n; if (window.Actor) window.Actor.crossGo(); }
         if (S.phase === 'task') tickTimer = setInterval(() => K.api.step('tick'), FAST ? 60 : 900);
         break;
       }
@@ -245,7 +245,7 @@
         break;
     }
     stage.innerHTML = sceneHtml(sceneKey, dimScene) + body;
-    if (window.Actor && k.t !== 'cross') window.Actor.set(tkey, k);
+    if (window.Actor) window.Actor.set(tkey, k);
     answers.innerHTML = foot;
     fit();
     // flash
