@@ -347,7 +347,18 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 
+  // 3D 角色用：目前已穿戴（而且已擁有）的造型，換衫即時反映到遊戲內的 3D 角色
+  function outfit3d() {
+    const g = gender(); const o = { g, parts: {}, ids: {} };
+    ['hair', 'hat', 'necklace', 'earrings', 'top', 'bottom', 'shoes', 'acc'].forEach((c) => {
+      const id = D.equip[c]; const it = id && byId[id]; if (!it || !D.owned.includes(id)) return;
+      o.ids[c] = id; if (it.tint || it.pat) o.parts[c] = { tint: it.tint || null, pat: it.pat || null };
+    });
+    o.sig = g + '|' + Object.keys(o.ids).sort().map((c) => c + '=' + o.ids[c]).join(',');
+    return o;
+  }
   window.Wardrobe = {
+    outfit3d,
     open: openPanel, close: closePanel, rewardHtml, taskRewardHtml, grantTask, grantStage, flyToBag, rewardForTask,
     data: () => JSON.parse(JSON.stringify(D)), ITEMS, PLAN, TOTAL, drawChar, mountChar, gender, itemName, iconSrc, _imgs: imgs,
   };

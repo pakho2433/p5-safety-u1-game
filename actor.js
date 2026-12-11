@@ -367,7 +367,7 @@
       if (c3) {
         if (c3.parentNode !== stage) stage.appendChild(c3);
         const lay = layout(big, w, h);
-        const ok = A3.frame(P, t, { w, h, big, frac: lay.frac, xf: (lay.x !== undefined ? lay.x : x / w), act, gender: (window.Wardrobe && window.Wardrobe.gender()) || 'boy', flowOn: hold || !document.querySelector('.action') || !!document.querySelector('.water.on') });
+        const ok = A3.frame(P, t, { w, h, big, frac: lay.frac, xf: (lay.x !== undefined ? lay.x : x / w), act, gender: (window.Wardrobe && window.Wardrobe.gender()) || 'boy', outfit: (window.Wardrobe && window.Wardrobe.outfit3d && window.Wardrobe.outfit3d()) || null, flowOn: hold || !document.querySelector('.action') || !!document.querySelector('.water.on') });
         c3.style.visibility = ok ? '' : 'hidden';
         if (ok) { cv.style.visibility = 'hidden'; return; }
       }
