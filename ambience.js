@@ -15,7 +15,8 @@
       { t: 'sun', x: 45, y: 20, w: 55, h: 70, n: 3, a: 0.22, size: 0.3 },
       { t: 'dust', x: 60, y: 5, w: 35, h: 60, n: 26 },
     ],
-    'spot:1.0': [
+    'spot:1.0': [{ t: 'breathe', rects: [[52, 12, 19, 76], [75, 12, 17, 76]], amp: 0.016, sway: 0.018, speed: 1.8 },
+      
       { t: 'dust', x: 20, y: 0, w: 75, h: 55, n: 24, warm: true },
       { t: 'ball', x: 34.2, y: 17.5, r: 2.1 },
     ],
@@ -25,15 +26,16 @@
     ],
     'spot:2.0': [{ t: 'dust', x: 5, y: 0, w: 50, h: 60, n: 20 }],
     'bg:clinic': [{ t: 'dust', x: 60, y: 0, w: 40, h: 70, n: 22 }],
-    'spot:3.0': [{ t: 'dust', x: 0, y: 0, w: 40, h: 40, n: 18, warm: true }],
-    'spot:3.1': [{ t: 'foliage', rect: [0, 32, 24, 66], amp: 0.5 }, { t: 'curtain', rect: [26, 0, 13, 64], amp: 0.9 }, { t: 'sun', x: 20, y: 55, w: 60, h: 40, n: 3, a: 0.2 }, { t: 'dust', x: 0, y: 0, w: 30, h: 70, n: 20 }, { t: 'ray', x: 0, y: 0, w: 45, h: 100 }],
-    'spot:3.2': [{ t: 'foliage', rect: [0, 0, 30, 85], amp: 0.5 }, { t: 'leaves', x: 0, y: 0, w: 40, h: 50, n: 7 }, { t: 'dust', x: 0, y: 0, w: 60, h: 60, n: 14 }],
+    'spot:3.0': [{ t: 'breathe', rects: [[12, 6, 50, 60]], amp: 0.012, sway: 0.03, speed: 3.2 }, { t: 'dust', x: 0, y: 0, w: 40, h: 40, n: 18, warm: true }],
+    'spot:3.1': [{ t: 'breathe', rects: [[39, 20, 16, 69]], amp: 0.014, sway: 0.02, bob: 0.008, speed: 2.6 }, { t: 'foliage', rect: [0, 32, 24, 66], amp: 0.5 }, { t: 'curtain', rect: [26, 0, 13, 64], amp: 0.9 }, { t: 'sun', x: 20, y: 55, w: 60, h: 40, n: 3, a: 0.2 }, { t: 'dust', x: 0, y: 0, w: 30, h: 70, n: 20 }, { t: 'ray', x: 0, y: 0, w: 45, h: 100 }],
+    'spot:3.2': [{ t: 'breathe', rects: [[50, 8, 19, 36]], amp: 0.02, sway: 0.03, bob: 0.03, speed: 2.2 }, { t: 'foliage', rect: [0, 0, 30, 85], amp: 0.5 }, { t: 'leaves', x: 0, y: 0, w: 40, h: 50, n: 7 }, { t: 'dust', x: 0, y: 0, w: 60, h: 60, n: 14 }],
     'bg:home': [{ t: 'sun', x: 40, y: 30, w: 60, h: 60, n: 3, a: 0.16, size: 0.3 }, { t: 'dust', x: 55, y: 0, w: 40, h: 60, n: 22 }],
     'bg:desk': [{ t: 'dust', x: 0, y: 0, w: 45, h: 60, n: 18 }],
     'bg:living': [{ t: 'dust', x: 30, y: 0, w: 40, h: 70, n: 24 }, { t: 'ray', x: 25, y: 0, w: 50, h: 100 }],
     'bg:park': [{ t: 'foliage', rect: [0, 0, 100, 75], amp: 0.45 }, { t: 'leaves', x: 20, y: 0, w: 70, h: 60, n: 9 }],
-    'spot:5.1': [{ t: 'dust', x: 0, y: 0, w: 100, h: 50, n: 14 }, { t: 'carlights', pts: [[86, 45], [95, 46]] }],
-    'spot:6.0': [
+    'spot:5.1': [{ t: 'breathe', rects: [[10, 38, 8, 24], [26, 40, 9, 22], [57, 46, 9, 18]], amp: 0.02, sway: 0.02, bob: 0.01, speed: 2.4 }, { t: 'dust', x: 0, y: 0, w: 100, h: 50, n: 14 }, { t: 'carlights', pts: [[86, 45], [95, 46]] }],
+    'spot:6.0': [{ t: 'breathe', rects: [[38, 40, 26, 46]], amp: 0.015, sway: 0.025, speed: 2.4 },
+      
       { t: 'smoke', x: 0, y: 0, w: 100, h: 100, n: 14, a: 0.3, drift: 1.3 },
       { t: 'fire', x: 60.6, y: 72.2, w: 1.6, h: 3.6, small: true },
       { t: 'fire', x: 22.3, y: 48.2, w: 2.2, h: 2.6, blue: true },
@@ -50,7 +52,7 @@
       { t: 'dust', x: 30, y: 0, w: 40, h: 50, n: 14, warm: true },
     ],
     'bg:shock': [{ t: 'dust', x: 40, y: 0, w: 30, h: 60, n: 16, warm: true }],
-    'spot:9.0': [{ t: 'dust', x: 20, y: 0, w: 80, h: 50, n: 16 }, { t: 'glow', pts: [[77, 17], [83.5, 17.5]], color: '255,220,120', r: 1.6 }],
+    'spot:9.0': [{ t: 'breathe', rects: [[36, 20, 15, 52], [49, 22, 16, 50], [64, 20, 18, 40]], amp: 0.02, sway: 0.03, bob: 0.025, speed: 4.2 }, { t: 'dust', x: 20, y: 0, w: 80, h: 50, n: 16 }, { t: 'glow', pts: [[77, 17], [83.5, 17.5]], color: '255,220,120', r: 1.6 }],
     'bg:mall': [
       { t: 'esc', poly: [[86.5, 28], [100, 8], [100, 31], [93.5, 40]], dir: [1, -1.1], gap: 3.2 },
       { t: 'dust', x: 0, y: 0, w: 100, h: 40, n: 14 },
@@ -60,12 +62,14 @@
       { t: 'esc', poly: [[12, 0], [36, 0], [9, 55], [0, 55], [0, 42]], dir: [1, 1.3], gap: 4 },
       { t: 'dust', x: 30, y: 0, w: 60, h: 50, n: 12 },
     ],
-    'spot:11.2': [
+    'spot:11.2': [{ t: 'breathe', rects: [[0.0, 58, 12.6, 42], [11.1, 58, 12.6, 42], [22.2, 58, 12.6, 42], [33.3, 58, 12.6, 42], [44.4, 58, 12.6, 42], [55.6, 58, 12.6, 42], [66.7, 58, 12.6, 42], [77.8, 58, 12.6, 42], [88.9, 58, 12.6, 42]], amp: 0.018, sway: 0.016, speed: 1.5 },
+      
       { t: 'lantern', pts: [[3, 22], [74, 19], [78, 20.5], [82.5, 22], [86.5, 23]], r: 2.4 },
       { t: 'balloons', x: 88, y: 30, w: 9, h: 16 },
       { t: 'dust', x: 0, y: 10, w: 100, h: 60, n: 14 },
     ],
-    'spot:11.3': [{ t: 'dust', x: 0, y: 0, w: 100, h: 40, n: 14 }],
+    'spot:11.3': [{ t: 'breathe', rects: [[0.0, 50, 10.8, 50], [9.3, 50, 10.8, 50], [18.7, 50, 10.8, 50], [28.0, 50, 10.8, 50], [37.3, 50, 10.8, 50], [46.7, 50, 10.8, 50], [55, 55, 10, 36]], amp: 0.02, sway: 0.016, speed: 1.4 },
+      { t: 'dust', x: 0, y: 0, w: 100, h: 40, n: 14 }],
     'bg:crowd': [
       { t: 'fw', pts: [[36, 20], [50, 16], [60, 25], [22, 30]], period: 2.4 },
       { t: 'lantern', pts: [[8, 27], [13, 30], [18, 27]], r: 3 },
@@ -560,7 +564,23 @@
     }
     ctx.restore();
   }
-  const DRAW = { steam: drawSteam, fire: drawFire, sparks: drawSparks, smoke: drawSmoke, fw: drawFw, esc: drawEsc, dust: drawDust, ray: drawRay, glow: drawGlow, lantern: drawLantern, balloons: drawBalloons, shimmer: drawShimmer, monitors: drawMonitors, water: drawWater, ball: drawBall, gas: drawGas, haze: drawHaze, carlights: drawCarlights, leaves: drawLeaves, foliage: drawFoliage, curtain: drawCurtain, sway: drawSway, sun: drawSunpatch };
+
+  // 相片中的人物：以腳底為支點輕微呼吸／搖擺（每人不同節奏），令相中人「活」起來
+  function drawBreathe(ctx, e, R, t) {
+    if (!e.cvs) { if (!e.loading) { e.loading = true; const src = hostSrc(e.host); if (src) loadSrc(src, (img) => { e.cvs = e.rects.map((r) => feather(regionCanvas(img, r, 360), 7)); }); } return; }
+    e.rects.forEach((r, i) => {
+      const cv = e.cvs[i]; const ph = i * 1.7 + (e.ph || 0);
+      const X = R.x + R.w * r[0] / 100, Y = R.y + R.h * r[1] / 100, W = R.w * r[2] / 100, H = R.h * r[3] / 100;
+      const sp = (e.speed || 1.6) * (0.8 + 0.4 * ((i * 37) % 10) / 10);
+      const sy = 1 + (e.amp || 0.012) * Math.sin(t * sp + ph);
+      const sk = (e.sway || 0.012) * Math.sin(t * sp * 0.55 + ph * 1.3);
+      const bob = (e.bob || 0) * Math.abs(Math.sin(t * sp * 1.5 + ph)) * H;
+      ctx.save(); ctx.translate(X + W / 2, Y + H - bob); ctx.transform(1, 0, -sk, sy, 0, 0);
+      ctx.drawImage(cv, -W / 2, -H, W, H);
+      ctx.restore();
+    });
+  }
+  const DRAW = { steam: drawSteam, fire: drawFire, sparks: drawSparks, smoke: drawSmoke, fw: drawFw, esc: drawEsc, dust: drawDust, ray: drawRay, glow: drawGlow, lantern: drawLantern, balloons: drawBalloons, shimmer: drawShimmer, monitors: drawMonitors, water: drawWater, ball: drawBall, gas: drawGas, haze: drawHaze, carlights: drawCarlights, leaves: drawLeaves, foliage: drawFoliage, curtain: drawCurtain, sway: drawSway, sun: drawSunpatch, breathe: drawBreathe };
 
   let last = performance.now();
   let syncT = 0;

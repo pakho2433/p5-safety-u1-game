@@ -15,6 +15,7 @@
   const A = window.GAME_ART;
   const S3 = window.Street3D;
   const gl3d = $('#gl3d');
+  const CT = () => window.Cartoon;
   // 簡潔向量圖示（取代表情符號）
   const SV = (d, extra) => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" ${extra || ''}>${d}</svg>`;
   const ICON = {
@@ -148,6 +149,8 @@
     const status = K.api.status();
     const st = C[Math.min(S.stage, C.length - 1)];
     const k = st.tasks[S.task];
+    if (status !== 'playing' || S.phase !== 'intro') renderIntro.k = null;
+    if (status !== 'playing' || S.phase !== 'clear') renderClear.k = null;
     if (status !== 'playing') return renderEnd(status, S);
     if (S.phase === 'intro') return renderIntro(S, st);
     if (S.phase === 'clear') return renderClear(S, st);
@@ -245,11 +248,12 @@
     // flash
     if (S.flash && S.flash.n !== lastFlash && S.flash.n === S.turn - 1) {
       lastFlash = S.flash.n;
+      if (CT() && S.phase !== 'feedback') CT().react(S.flash.bad ? 'oops' : 'cheer');
       if (S.flash.bad) { beep(false); toast(NOEMO(S.flash.msg || '再想想！'), true); $('#app').classList.remove('shakeAll'); void $('#app').offsetWidth; $('#app').classList.add('shakeAll'); }
       else { beep(true); toast(S.flash.msg ? NOEMO(S.flash.msg) : '', false); }
     }
     lastHearts = S.hearts;
-    if (S.phase === 'feedback') renderFeedback(S, k);
+    if (S.phase === 'feedback') renderFeedback(S, k); else renderFeedback.k = null;
     save();
   }
   function fbCls(S, i, isAns) {
@@ -300,23 +304,43 @@
   function renderIntro(S, st) {
     stage.className = 'sc-' + st.scene; setScene(st.scene, false); if (S3 && S3.active) S3.set({ light: null }); stage.innerHTML = sceneHtml(st.scene, false); answers.innerHTML = '';
     $('#qtext').textContent = `${st.lesson}｜${st.name}`; $('#src').textContent = st.lesson;
-    showOverlay(`<div class="icp" style="background-image:url(${A.thumb(st.scene)})"></div><h2>第 ${S.stage + 1} 關：${esc(st.name)}</h2><p>${st.lesson}｜${st.tasks.length} 個任務</p>${btn(`${ICON.play} 出發！`, 'start-stage', 'big go')}`);
+    const ik = 'i' + S.stage;
+    if (renderIntro.k !== ik || overlay.hidden) {
+      renderIntro.k = ik;
+      const ct = CT();
+      showOverlay(`<span class="curtain l"></span><span class="curtain r"></span><div class="icp"><span class="kb" style="background-image:url(${A.thumb(st.scene)})"></span><span class="clap">第 ${S.stage + 1} 關</span></div><h2 class="wave">${ct ? ct.popTitle(st.name, 1.0) : esc(st.name)}</h2><p>${st.lesson}｜${st.tasks.length} 個任務｜${st.tasks.length} 件獎勵</p>${ct ? ct.charCanvas('introChar') : ''}${btn(`${ICON.play} 出發！`, 'start-stage', 'big go')}`, 'introov');
+      if (ct) setTimeout(() => ct.react('wave'), FAST ? 0 : 1100);
+    }
     save();
   }
   function renderClear(S, st) {
-    answers.innerHTML = '';
-    showOverlay(`<div class="icp" style="background-image:url(${A.thumb(st.scene)})"><span class="trophy">${ICON.trophy}</span></div><h2>第 ${S.stage + 1} 關過關！</h2><p>${esc(st.name)}</p><p class="iconline">${ICON.star} ${S.stars}　${ICON.heart} 回復 1 顆心</p>${window.Wardrobe ? Wardrobe.rewardHtml(S.stage) : ''}${btn(S.stage + 1 >= C.length ? `${ICON.trophy} 看結果` : `下一關 ${ICON.next}`, 'next', 'big go')}`, 'clearov');
-    if (!FAST) { const r = $('#stage').getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2); }
+    answers.innerHTML = ''; renderIntro.k = null;
+    const ck = 'c' + S.stage + '.' + S.done; const firstClear = renderClear.k !== ck; renderClear.k = ck;
+    showOverlay(`<div class="icp" style="background-image:url(${A.thumb(st.scene)})"><span class="trophy">${ICON.trophy}</span></div><h2 class="wave">${CT() ? CT().popTitle(`第 ${S.stage + 1} 關過關！`, 0.2) : `第 ${S.stage + 1} 關過關！`}</h2><p>${esc(st.name)}</p><p class="iconline">${ICON.star} ${S.stars}　${ICON.heart} 回復 1 顆心</p>${window.Wardrobe ? Wardrobe.rewardHtml(S.stage) : ''}${btn(S.stage + 1 >= C.length ? `${ICON.trophy} 看結果` : `下一關 ${ICON.next}`, 'next', 'big go')}`, 'clearov');
+    if (firstClear) {
+      if (CT()) { CT().react('dance'); CT().confetti(overlay, 70); }
+      if (!FAST) { const r = $('#stage').getBoundingClientRect(); [0, 450, 900].forEach((d, i) => setTimeout(() => burst(r.left + r.width * (0.3 + 0.2 * i), r.top + r.height * (0.35 + 0.1 * (i % 2))), d)); }
+    }
     save();
   }
   function renderFeedback(S, k) {
     const ok = S.fb && S.fb.ok;
     const rev = S.fb && S.fb.reveal ? `<p class="reveal">${ok ? '' : '正確答案：'}${esc(S.fb.reveal)}</p>` : '';
-    showOverlay(`<div class="ic ${ok ? 'ok' : 'tip'}">${ok ? ICON.check : ICON.bulb}</div><h2>${ok ? '做得好！' : '記住啦！'}</h2>${rev}<p><span class="srcs">${ICON.book} ${esc(k.src)}</span></p>${btn(ok ? `繼續 ${ICON.next}` : '明白了，繼續', 'next', 'big ' + (ok ? 'go' : 'alt'))}`, ok ? '' : 'bad');
+    // 每完成一個任務都有一件獎勵（答錯後完成亦有）；同一個回饋畫面重畫時不會重複發放
+    const fk = S.stage + '.' + S.task + '.' + S.done;
+    const first = renderFeedback.k !== fk;
+    if (first) { renderFeedback.k = fk; renderFeedback.rw = window.Wardrobe ? Wardrobe.taskRewardHtml(S.stage, S.task) : ''; }
+    const ct = CT();
+    const title = ok ? '做得好！' : '記住啦！';
+    showOverlay(`${ct ? ct.charCanvas('fbChar ' + (ok ? 'cheer' : 'oops')) : ''}<div class="ic ${ok ? 'ok' : 'tip'}">${ok ? ICON.check : ICON.bulb}</div><h2 class="${ok ? 'wave' : ''}">${ct ? ct.popTitle(title, 0.1) : title}</h2>${rev}<p><span class="srcs">${ICON.book} ${esc(k.src)}</span></p>${renderFeedback.rw}${btn(ok ? `繼續 ${ICON.next}` : '明白了，繼續', 'next', 'big ' + (ok ? 'go' : 'alt'))}`, 'fbov ' + (ok ? '' : 'bad'));
+    if (!first) return;
     clearTimeout(autoTimer);
+    if (ct) ct.react(ok ? 'cheer' : 'oops');
+    const isNew = /tReward isNew/.test(renderFeedback.rw);
+    if (isNew && window.Wardrobe && !FAST) setTimeout(() => { const el = overlay.querySelector('.tReward .trIcon'); if (el && K.S.phase === 'feedback') Wardrobe.flyToBag(el); }, 900);
     if (ok) {
       if (!FAST) { const r = $('#stage').getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 3); }
-      if (!params.has('noauto')) autoTimer = setTimeout(() => { if (K.S.phase === 'feedback') K.api.step('next'); }, FAST ? 30 : 1400);
+      if (!params.has('noauto')) autoTimer = setTimeout(() => { if (K.S.phase === 'feedback') K.api.step('next'); }, FAST ? 30 : (isNew ? 1900 : 1400));
     }
   }
   function renderEnd(status, S) {

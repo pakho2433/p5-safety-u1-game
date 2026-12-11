@@ -351,3 +351,145 @@ canvas.amb{position:absolute;left:0;top:0;pointer-events:none;z-index:2}
 #bagBtn{position:fixed;right:calc(12px + env(safe-area-inset-right));top:calc(6px + env(safe-area-inset-top));z-index:17;height:44px;border:0;box-shadow:0 3px 0 #e6c79c}
 #top{padding-right:calc(104px + env(safe-area-inset-right))}
 @media (max-width:640px){#bagBtn{height:40px;padding:0 8px}#bagBtn span{display:none}#top{padding-right:calc(60px + env(safe-area-inset-right))}}
+/* ===== 89 個任務獎勵 + 卡通動畫 ===== */
+.scenebox .hot{z-index:3}
+/* 舞台上的生命層：行人、車輛、玩家角色 */
+.life{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.life.dimmed .walker2{opacity:.85}
+.walker2{position:absolute;left:0;top:0;width:0;will-change:transform}
+.walker2 img{position:absolute;left:0;top:0;height:100%;width:auto;transform-origin:50% 100%;filter:drop-shadow(0 4px 6px #0005);will-change:transform}
+.walker2 .wshadow{position:absolute;left:-9%;width:18%;bottom:-1.5%;height:4%;min-width:30px;margin-left:-15px;border-radius:50%;background:radial-gradient(ellipse,#0006,#0000 70%)}
+.buddy{position:absolute;left:1.2%;bottom:0;aspect-ratio:720/1370;z-index:1}
+.buddy canvas.wdChar{position:absolute;inset:0;width:100%;height:100%;transform-origin:50% 100%;filter:drop-shadow(0 6px 8px #0006);will-change:transform}
+.buddy .bbl{position:absolute;left:62%;top:2%;white-space:nowrap;background:#fff;color:#333;font-weight:900;font-size:clamp(14px,2.2vmin,22px);padding:6px 12px;border-radius:16px;box-shadow:0 4px 0 #0002,0 6px 14px #0003;opacity:0;transform:scale(.3);transform-origin:0 100%}
+.buddy .bbl::after{content:"";position:absolute;left:10px;bottom:-9px;border:6px solid transparent;border-top:8px solid #fff;border-left:2px solid #fff}
+.buddy .bbl.show{animation:bbl 2s ease-out forwards}
+@keyframes bbl{0%{opacity:0;transform:scale(.3)}12%{opacity:1;transform:scale(1.12)}20%{transform:scale(1)}80%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.9) translateY(-8px)}}
+.life .spark{position:absolute;width:14px;height:14px;background:var(--c);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:spark 1.1s ease-out forwards;z-index:2}
+@keyframes spark{0%{transform:translate(0,0) scale(.2) rotate(0);opacity:0}20%{opacity:1;transform:translate(calc(var(--dx)*.3),calc(var(--dy)*.3)) scale(1.3) rotate(90deg)}100%{transform:translate(var(--dx),var(--dy)) scale(.4) rotate(300deg);opacity:0}}
+/* 吉祥物安安 */
+#mascot{animation:mfloat 2.6s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes mfloat{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-7px) rotate(4deg)}}
+#mascot.hop{animation:mhop .9s cubic-bezier(.3,1.6,.5,1)}
+@keyframes mhop{0%{transform:translateY(0) scale(1,1)}15%{transform:translateY(0) scale(1.2,.8)}45%{transform:translateY(-24px) scale(.9,1.15) rotate(-180deg)}75%{transform:translateY(0) scale(1.15,.85) rotate(-360deg)}100%{transform:translateY(0) scale(1) rotate(-360deg)}}
+#mascot.sad{animation:msad .9s ease-in-out}
+@keyframes msad{0%,100%{transform:rotate(0)}20%{transform:rotate(-14deg) translateX(-4px)}40%{transform:rotate(12deg) translateX(4px)}60%{transform:rotate(-8deg)}80%{transform:rotate(5deg)}}
+.ovMascot{animation:ovm 1.8s ease-in-out infinite}
+@keyframes ovm{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-8px) rotate(6deg)}}
+/* 背包按鈕 */
+#bagBtn .bagN{font-style:normal;font-size:12px;background:#e5484d;color:#fff;border-radius:999px;padding:1px 6px;margin-left:2px}
+#bagBtn.bagPop{animation:bagPop .6s cubic-bezier(.3,1.8,.5,1)}
+@keyframes bagPop{0%{transform:scale(1)}30%{transform:scale(1.35) rotate(-8deg)}60%{transform:scale(.92) rotate(5deg)}100%{transform:scale(1)}}
+.flyItem{position:fixed;z-index:70;pointer-events:none;display:flex;align-items:center;justify-content:center;border-radius:16px;background:#fff;box-shadow:0 6px 18px #0005}
+.flyItem img{max-width:90%;max-height:90%;object-fit:contain}
+.flyItem .cardframe b{display:none}
+/* 任務獎勵彈出 */
+.tReward{position:relative;display:flex;align-items:center;gap:12px;margin:10px auto 12px;padding:8px 14px 8px 10px;border-radius:18px;background:linear-gradient(135deg,#fff6d6,#ffe39a);border:3px solid #f3c34a;max-width:480px;text-align:left;overflow:hidden;animation:trIn .6s cubic-bezier(.3,1.6,.5,1) .15s both}
+.tReward.old{filter:saturate(.6);opacity:.9}
+@keyframes trIn{0%{transform:scale(.2) rotate(-10deg);opacity:0}100%{transform:scale(1) rotate(0);opacity:1}}
+.trRays{position:absolute;left:-40px;top:50%;width:170px;height:170px;margin-top:-85px;background:repeating-conic-gradient(#fff8 0 10deg,#fff0 10deg 30deg);border-radius:50%;animation:spin 6s linear infinite;pointer-events:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.trIcon{position:relative;flex:none;width:76px;height:76px;border-radius:14px;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 10px #0002;animation:trBounce 1s ease-in-out .5s 2}
+.trIcon img{max-width:88%;max-height:88%;object-fit:contain}
+.trIcon .wdIcon.hair{width:100%;max-width:none;max-height:none;transform:none}
+@keyframes trBounce{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-10px) rotate(-8deg) scale(1.1)}60%{transform:translateY(0) rotate(6deg)}}
+.trTxt{position:relative;display:flex;flex-direction:column;min-width:0}
+.trTxt em{font-style:normal;font-weight:900;color:#e5484d;font-size:15px}
+.trTxt b{font-size:clamp(18px,2.6vmin,24px);color:#333;line-height:1.2}
+.trTxt small{color:#7a6a40;font-weight:800;font-size:13px}
+.trWear{position:relative;margin-left:auto;border:0;border-radius:999px;background:#2fae5a;color:#fff;font-weight:900;font-size:15px;padding:6px 14px;box-shadow:0 3px 0 #1f7d3f;flex:none}
+.trWear:disabled{background:#8fc9a3;box-shadow:none}
+/* 收藏卡 */
+.cardframe{display:flex;flex-direction:column;align-items:center;justify-content:center;width:86%;height:90%;border-radius:10px;background:linear-gradient(160deg,#fff,#eef4ff);border:3px solid #f3c34a;box-shadow:inset 0 0 0 2px #fff,0 2px 6px #0002;overflow:hidden;position:relative}
+.cardframe::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,#fff0 35%,#fff9 50%,#fff0 65%);background-size:250% 100%;animation:shine 3s ease-in-out infinite}
+@keyframes shine{0%{background-position:150% 0}60%,100%{background-position:-60% 0}}
+.cardframe img{max-width:88%!important;max-height:68%!important;object-fit:contain}
+.cardframe b{font-size:11px;color:#5a4a20;line-height:1.1;margin-top:2px;text-align:center}
+.trIcon .cardframe{width:92%;height:94%}
+.wdItem.isCard .wdThumb{background:#fff7e0}
+.wdItem.flip .wdThumb{animation:cardflip .6s}
+@keyframes cardflip{50%{transform:rotateY(180deg) scale(1.1)}}
+.wdCat{font-size:11px;color:#8a93a6;font-weight:700}
+.wdName small{font-size:11px;color:#a0a8b8}
+.wdCount{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:17px}
+.wdProg{display:block;width:150px;height:8px;border-radius:99px;background:#ffffff44;overflow:hidden}
+.wdProg b{display:block;height:100%;background:linear-gradient(90deg,#ffd23f,#7dff9b);border-radius:99px}
+.wdTab i{font-size:11px}
+.wdGrid{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}
+/* 答題回饋裏的角色 */
+.ov .fbChar{position:absolute;left:-14px;bottom:-6px;height:min(30vh,210px);width:auto;transform-origin:50% 100%;filter:drop-shadow(0 6px 8px #0005);pointer-events:none}
+.ov .fbChar.cheer{animation:fbCheer .62s cubic-bezier(.3,1.5,.5,1) 3}
+@keyframes fbCheer{0%,100%{transform:translateY(0) scale(1.06,.94)}50%{transform:translateY(-26%) scale(.95,1.06) rotate(-6deg)}}
+.ov .fbChar.oops{animation:fbOops 1s ease-in-out}
+@keyframes fbOops{0%,100%{transform:rotate(0)}20%{transform:rotate(-9deg)}40%{transform:rotate(8deg)}60%{transform:rotate(-5deg)}80%{transform:rotate(3deg)}}
+.ov.fbov{padding-left:max(28px,min(20vh,150px))}
+.ov .ic.ok{animation:icPop .7s cubic-bezier(.3,1.8,.5,1)}
+.ov .ic.tip{animation:icTip .8s ease-in-out}
+@keyframes icPop{0%{transform:scale(0) rotate(-90deg)}100%{transform:scale(1) rotate(0)}}
+@keyframes icTip{0%{transform:scale(.4)}40%{transform:scale(1.1) rotate(-10deg)}70%{transform:rotate(8deg)}100%{transform:scale(1)}}
+.ov h2 .lt{display:inline-block;animation:ltPop .5s cubic-bezier(.3,1.8,.5,1) var(--i) both}
+@keyframes ltPop{0%{transform:translateY(-40px) scale(.2);opacity:0}100%{transform:none;opacity:1}}
+.ov h2.wave .lt{animation:ltPop .5s cubic-bezier(.3,1.8,.5,1) var(--i) both,ltWave 1.4s ease-in-out calc(var(--i) + .6s) infinite}
+@keyframes ltWave{0%,100%{transform:translateY(0)}30%{transform:translateY(-8px)}}
+/* 每關開場：動畫標題卡 */
+.ov.introov{overflow:hidden;padding-top:30px}
+.introov .curtain{position:absolute;top:0;bottom:0;width:51%;z-index:5;background:repeating-linear-gradient(90deg,#b3122a 0 18px,#d01f3a 18px 30px,#9e0f24 30px 40px);box-shadow:inset 0 -20px 30px #0005;animation:curtL 1s cubic-bezier(.6,0,.3,1) .15s forwards;pointer-events:none}
+.introov .curtain.l{left:0;border-radius:30px 0 0 30px}
+.introov .curtain.r{right:0;border-radius:0 30px 30px 0;animation-name:curtR}
+@keyframes curtL{to{transform:translateX(-102%)}}
+@keyframes curtR{to{transform:translateX(102%)}}
+.introov .icp{overflow:hidden;background:none!important}
+.introov .icp .kb{position:absolute;inset:-8%;background:center/cover;animation:kb 7s ease-in-out infinite alternate}
+@keyframes kb{0%{transform:scale(1) translate(0,0)}100%{transform:scale(1.18) translate(-4%,2%)}}
+.introov .clap{position:absolute;left:50%;top:-6px;transform:translateX(-50%);z-index:2;background:#222;color:#fff;font-weight:900;font-size:clamp(16px,2.6vmin,22px);padding:4px 16px 4px;border-radius:10px 10px 12px 12px;box-shadow:0 4px 10px #0006;animation:clap 1s cubic-bezier(.3,1.6,.5,1) .9s both;white-space:nowrap}
+.introov .clap::before{content:"";position:absolute;left:0;right:0;top:-10px;height:10px;border-radius:6px 6px 0 0;background:repeating-linear-gradient(-45deg,#fff 0 8px,#222 8px 16px);transform-origin:0 100%;animation:clapTop .5s ease-in 1.5s both}
+@keyframes clap{0%{transform:translate(-50%,-60px) rotate(-20deg);opacity:0}100%{transform:translate(-50%,0);opacity:1}}
+@keyframes clapTop{0%{transform:rotate(-25deg)}100%{transform:rotate(0)}}
+.introov .introChar{position:absolute;right:2%;bottom:10px;height:min(28vh,200px);width:auto;transform-origin:50% 100%;filter:drop-shadow(0 6px 8px #0005);animation:inChar 1s cubic-bezier(.3,1.5,.5,1) 1.1s both,waveChar 1.2s ease-in-out 2.1s infinite;pointer-events:none}
+@keyframes inChar{0%{transform:translateX(140%) rotate(20deg)}100%{transform:none}}
+@keyframes waveChar{0%,100%{transform:rotate(0) translateY(0)}25%{transform:rotate(-7deg) translateY(-6%)}50%{transform:rotate(0)}75%{transform:rotate(7deg) translateY(-6%)}}
+.introov .ovMascot{animation:inMascot 1s cubic-bezier(.3,1.5,.5,1) 1.2s both,ovm 1.8s ease-in-out 2.2s infinite}
+@keyframes inMascot{0%{transform:translate(-160%,-40px) rotate(-200deg)}100%{transform:none}}
+.introov .big.go{animation:goPulse 1.2s ease-in-out 2s infinite}
+@keyframes goPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+.introov p{animation:fadeUp .5s ease-out 1.6s both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+/* 過關慶祝 */
+.ov.clearov{overflow:visible}
+.clearov .icp{overflow:visible}
+.clearov .icp::before{content:"";position:absolute;left:50%;top:50%;width:200%;aspect-ratio:1;transform:translate(-50%,-50%);background:repeating-conic-gradient(#ffd23f55 0 12deg,#fff0 12deg 30deg);border-radius:50%;animation:spinC 8s linear infinite;z-index:-1}
+@keyframes spinC{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.clearov .trophy{animation:trophy 1.2s cubic-bezier(.3,1.8,.5,1) both,trophyB 1.6s ease-in-out 1.2s infinite}
+@keyframes trophy{0%{transform:scale(0) rotate(-180deg)}100%{transform:scale(1)}}
+@keyframes trophyB{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-10px) rotate(6deg)}}
+.rwChar canvas.wdChar.dance{transform-origin:50% 100%;animation:dance .5s ease-in-out infinite alternate}
+@keyframes dance{0%{transform:rotate(-8deg) translateY(0) scale(1.03,.97)}100%{transform:rotate(8deg) translateY(-8%) scale(.97,1.03)}}
+.rwStrip{display:flex;flex-direction:column;align-items:center;gap:4px}
+.rwStrip small{font-weight:800;color:#7a6a40;font-size:13px}
+.rwStrip div{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;max-width:300px}
+.rwMini{width:34px;height:34px;border-radius:8px;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 5px #0002;animation:trIn .45s cubic-bezier(.3,1.6,.5,1) var(--d) both}
+.rwMini img{max-width:90%;max-height:90%;object-fit:contain}
+.rwMini.no{background:#eef1f6}.rwMini .wdLock svg{width:18px;height:18px}
+.rwBtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:31;overflow:hidden}
+.confetti i{position:absolute;top:-30px;width:10px;height:16px;background:var(--c);border-radius:2px;animation:fall var(--t) linear var(--d) 2 both}
+@keyframes fall{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(var(--w),110vh) rotate(var(--r))}}
+#homeChar canvas.wdChar{transform-origin:50% 100%;animation:homeIdle 2.4s ease-in-out infinite}
+@keyframes homeIdle{0%,100%{transform:rotate(-2deg) scale(1,1)}50%{transform:rotate(2deg) scale(1.01,1.025) translateY(-3%)}}
+.homeCard h1{animation:titleBob 3s ease-in-out infinite}
+@keyframes titleBob{0%,100%{transform:rotate(-1.5deg)}50%{transform:rotate(1.5deg) scale(1.03)}}
+.opt.right{animation:optRight .6s cubic-bezier(.3,1.8,.5,1)}
+@keyframes optRight{40%{transform:scale(1.08)}}
+@media (max-width:700px),(orientation:portrait) and (max-width:900px){
+  .ov .fbChar{height:min(18vh,130px)}
+  .ov.fbov{padding-left:max(24px,min(12vh,96px))}
+  .introov .introChar{height:min(16vh,120px)}
+  .trIcon{width:60px;height:60px}
+}
+.ov .ic svg.ico{padding:clamp(10px,2vmin,16px);box-sizing:border-box}
+.flyItem img,.flyItem .wdIcon.hair{max-width:88%!important;max-height:88%!important;width:auto!important;transform:none!important}
+.rwItem .wdIcon.hair,.rwMini .wdIcon.hair{width:72px;max-width:72px;max-height:72px;transform:none}
+.ov.introov{padding-right:max(28px,min(17vh,150px));padding-left:max(28px,min(12vh,110px))}
+.introov .introChar{right:8px}
+.buddy.onR{left:auto;right:1.2%}
+#stage > .buddy{z-index:4;pointer-events:none}
