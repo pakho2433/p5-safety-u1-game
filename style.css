@@ -497,7 +497,14 @@ canvas.amb{position:absolute;left:0;top:0;pointer-events:none;z-index:2}
 /* 真人動作角色層 */
 #stage canvas.actor{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
 body.actor-on #stage .buddy{display:none!important}
-body.actor-big #stage .photo.hold{background:transparent!important;box-shadow:none!important;border:0!important}
-body.actor-big #stage .photo.hold img,body.actor-big #stage .photo.hold .water,body.actor-big #stage .photo.hold .smoke{visibility:hidden}
+body.actor-big #stage .photo.hold{display:none!important}
 body.actor-big #stage .center{justify-content:flex-start}
 body.ov-open #stage canvas.actor{visibility:hidden}
+
+/* 寫實 3D 角色：題目內容在角色前面（角色走過時在卡後面），靜止動作時角色站左邊、內容移到右邊 */
+body.actor-on #stage .center{z-index:3}
+body.actor-side #stage .center{padding-left:max(30%,calc(var(--u)*3))}
+body.actor-side #stage .photo:not(.hold) img{max-height:calc(var(--u)*21);max-width:calc(var(--u)*42)}
+body.actor-side #stage .photo.small img{max-height:calc(var(--u)*11)}
+body.actor-side #stage .slots{width:94%}
+body.actor-big #stage .center{padding-top:calc(var(--u)*2.2)}

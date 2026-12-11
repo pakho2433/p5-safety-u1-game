@@ -23,6 +23,7 @@
     '12.0': 'phone', '12.1': 'phone', '12.2': 'phone', '12.3': 'phone', '12.4': 'phone', '12.5': 'phone', '12.6': 'phone', '12.7': 'phone',
   };
   const BIG = { wash: 1, nose: 1, warm: 1, crawl: 1 };
+  const WALKERS = { walk: 1, cross: 1, run: 1 };
   let cv = null, ctx = null, act = 'idle', key = '', t0 = performance.now(), react = null, hold = false, raf = 0;
 
   function ensure() {
@@ -38,11 +39,23 @@
     if (tkey !== key) { key = tkey; t0 = performance.now(); }
     act = a;
     document.body.classList.toggle('actor-big', !!BIG[a] && k && k.t === 'hold');
+    // 角色站在畫面左邊；題目卡、排序格、相片移到右邊，避免遮住
+    document.body.classList.toggle('actor-side', !(BIG[a] && k && k.t === 'hold') && !WALKERS[a]);
     document.body.classList.add('actor-on');
     if (!raf) raf = requestAnimationFrame(loop);
   }
-  function hide() { document.body.classList.remove('actor-on', 'actor-big'); if (cv) cv.remove(); }
-
+  function hide() { document.body.classList.remove('actor-on', 'actor-big', 'actor-side'); if (cv) cv.remove(); const c3 = window.Actor3D && !window.Actor3D.failed && window.Actor3D.canvas(); if (c3 && c3.parentNode) c3.remove(); }
+  // 角色在畫面中的大小及位置：避開進度條、答案卡
+  function layout(big, w, h) {
+    const side = document.body.classList.contains('actor-side');
+    const o = { frac: big ? 0.68 : (side ? 0.6 : 0.52) };
+    if (big) {
+      // 大動作畫面：角色站在進度條下面，不重疊
+      const sr = stage.getBoundingClientRect(); const bar = stage.querySelector('.meter');
+      if (bar) { const r = bar.getBoundingClientRect(); if (r.height) o.frac = Math.max(0.35, Math.min(0.72, (sr.bottom - r.bottom - h * 0.07) / h)); }
+    }
+    return o;
+  }
   // ---------- 骨架 ----------
   // 世界角度：0 = 向下，正數 = 向前（面向方向）
   const L = { torso: 0.30, neck: 0.04, head: 0.078, ua: 0.15, fa: 0.14, th: 0.21, sh: 0.21 };
@@ -67,7 +80,7 @@
     P.nsh = P.nth - Math.max(0, -c) * (run ? 80 : 45) - 4; P.fsh = P.fth - Math.max(0, c) * (run ? 80 : 45) - 4;
     P.nua = -s * amp * 0.9; P.fua = s * amp * 0.9; P.nfa = P.nua + (run ? 80 : 18); P.ffa = P.fua + (run ? 80 : 18);
     P.bob = Math.abs(Math.cos(ph)) * (run ? 0.03 : 0.012);
-    P.lean = run ? 12 : 3;
+    P.lean = run ? 12 : 3; P.walk = run ? 2 : 1;
   }
   function pose(a, t) {
     const P = base(); const br = Math.sin(t * 2.2);
@@ -79,7 +92,7 @@
         const u = (t % (cyc * 2)) / cyc; const fw = u < 1;
         P.xs = fw ? 0.08 + u * span : 0.92 - (u - 1) * span; P.dir = fw ? 1 : -1;
         walkCycle(P, t * 5.2, 26, false);
-        if (a === 'cross') { P.head = Math.sin(t * 0.9) > 0.6 ? 18 : 0; }
+        if (a === 'cross') { P.head = Math.sin(t * 0.9) > 0.6 ? 18 : 0; P.turn = Math.sin(t * 0.9) > 0.6 ? 55 * Math.sign(Math.sin(t * 0.45)) : 0; }
         break;
       }
       case 'run': {
@@ -346,11 +359,26 @@
     const sc = h * (big ? 0.78 : 0.6);
     let x = P.xs !== undefined ? P.xs * w : (big ? w * 0.5 - sc * 0.05 : w * 0.13);
     if (big && P.xs !== undefined) x = w * 0.12 + (P.xs - 0.08) * w * 0.9;
+    // 寫實 3D 角色（已綁骨架的真人模型）；載入完成前／不支援 WebGL 時才用平面備用畫法
+    const A3 = window.Actor3D;
+    if (A3 && !A3.failed) {
+      const c3 = A3.canvas();
+      if (c3) {
+        if (c3.parentNode !== stage) stage.appendChild(c3);
+        const lay = layout(big, w, h);
+        const ok = A3.frame(P, t, { w, h, big, frac: lay.frac, xf: (lay.x !== undefined ? lay.x : x / w), act, gender: (window.Wardrobe && window.Wardrobe.gender()) || 'boy', flowOn: hold || !document.querySelector('.action') || !!document.querySelector('.water.on') });
+        c3.style.visibility = ok ? '' : 'hidden';
+        if (ok) { cv.style.visibility = 'hidden'; return; }
+      }
+    }
+    cv.style.visibility = '';
     const y = h * 0.985;
     ctx.save(); ctx.translate(x, y); ctx.scale(sc * (P.dir === -1 ? -1 : 1), sc);
     drawPerson(P, t);
     ctx.restore();
   }
+  // 開始畫面時先載入 3D 角色
+  setTimeout(() => { try { if (window.Actor3D) window.Actor3D.preload((window.Wardrobe && window.Wardrobe.gender()) || 'boy'); } catch (_) { /* ignore */ } }, 800);
   window.Actor = {
     set, hide, MAP,
     react(m) { react = { m, t: performance.now() }; },
