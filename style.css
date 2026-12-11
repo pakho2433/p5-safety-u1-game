@@ -520,3 +520,4 @@ body.actor-walk #stage .center{gap:calc(var(--u)*.6)}
 body.actor-walk #stage .say{font-size:calc(var(--u)*2.7);padding:calc(var(--u)*.8) calc(var(--u)*2)}
 body.actor-walk #stage .say::after{display:none}
 body.actor-walk #stage .pic{font-size:calc(var(--u)*9)}
+#stage .hot{z-index:3}

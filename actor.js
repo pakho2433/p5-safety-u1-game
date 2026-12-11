@@ -224,7 +224,7 @@
       case 'hide': {   // 閃、避、求：蹲低、縮埋身、雙手護頭
         const p = (1 - Math.cos(t * 1.1)) / 2, sq = 1 - p * 0.35;
         P.nth = 20 + sq * 66; P.nsh = P.nth - sq * 115; P.fth = 14 + sq * 66; P.fsh = P.fth - sq * 115;
-        P.lean = 12 + sq * 34; P.head = 22; P.nua = 125; P.nfa = 196; P.fua = 120; P.ffa = 192; P.ground = 'feet'; break;
+        P.lean = 20 + sq * 34; P.head = 30; P.nua = 100; P.nfa = 214; P.fua = 96; P.ffa = 210; P.ground = 'feet'; break;
       }
       case 'sos': {    // 手機一鍵求助：雙手拿手機舉到面前，拇指按，紅色求救圈擴散
         const tap = Math.sin(t * 5) > 0.3 ? 1 : 0; P.head = 14; P.lean = 6;
@@ -409,7 +409,7 @@
       if (c3) {
         if (c3.parentNode !== stage) stage.appendChild(c3);
         const lay = layout(big, w, h);
-        const ok = A3.frame(P, t, { w, h, big, frac: lay.frac, xf: (lay.x !== undefined ? lay.x : x / w), act, gender: (window.Wardrobe && window.Wardrobe.gender()) || 'boy', outfit: (window.Wardrobe && window.Wardrobe.outfit3d && window.Wardrobe.outfit3d()) || null, flowOn: hold || !document.querySelector('.action') || !!document.querySelector('.water.on') });
+        const ok = A3.frame(P, t, { w, h, big, frac: lay.frac, xf: (lay.x !== undefined ? lay.x : x / w), act, gender: (window.Wardrobe && window.Wardrobe.gender()) || 'boy', lift: act === 'crawl' ? 0.04 : 0, outfit: (window.Wardrobe && window.Wardrobe.outfit3d && window.Wardrobe.outfit3d()) || null, flowOn: hold || !document.querySelector('.action') || !!document.querySelector('.water.on') });
         c3.style.visibility = ok ? '' : 'hidden';
         if (ok) { cv.style.visibility = 'hidden'; return; }
       }
