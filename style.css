@@ -508,3 +508,8 @@ body.actor-side #stage .photo:not(.hold) img{max-height:calc(var(--u)*21);max-wi
 body.actor-side #stage .photo.small img{max-height:calc(var(--u)*11)}
 body.actor-side #stage .slots{width:94%}
 body.actor-big #stage .center{padding-top:calc(var(--u)*2.2)}
+
+/* 批次1修正：走路／跑步任務（角色橫過畫面）→ 題目卡、相片放上面，角色走下面，不被遮住 */
+body.actor-walk #stage .center{justify-content:flex-start;padding-top:calc(var(--u)*2.2)}
+/* 飛行棋：說明卡放左上角，唔好被角色遮住 */
+body.actor-on #stage .legend{top:calc(var(--u)*2);transform:none;width:calc(var(--u)*17);font-size:calc(var(--u)*1.9);padding:calc(var(--u)*.9)}

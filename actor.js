@@ -41,10 +41,11 @@
     document.body.classList.toggle('actor-big', !!BIG[a] && k && k.t === 'hold');
     // 角色站在畫面左邊；題目卡、排序格、相片移到右邊，避免遮住
     document.body.classList.toggle('actor-side', !(BIG[a] && k && k.t === 'hold') && !WALKERS[a]);
+    document.body.classList.toggle('actor-walk', !!WALKERS[a] && !(BIG[a] && k && k.t === 'hold'));
     document.body.classList.add('actor-on');
     if (!raf) raf = requestAnimationFrame(loop);
   }
-  function hide() { document.body.classList.remove('actor-on', 'actor-big', 'actor-side'); if (cv) cv.remove(); const c3 = window.Actor3D && !window.Actor3D.failed && window.Actor3D.canvas(); if (c3 && c3.parentNode) c3.remove(); }
+  function hide() { document.body.classList.remove('actor-on', 'actor-big', 'actor-side', 'actor-walk'); if (cv) cv.remove(); const c3 = window.Actor3D && !window.Actor3D.failed && window.Actor3D.canvas(); if (c3 && c3.parentNode) c3.remove(); }
   // 角色在畫面中的大小及位置：避開進度條、答案卡
   function layout(big, w, h) {
     const side = document.body.classList.contains('actor-side');
@@ -121,10 +122,10 @@
       }
       case 'crawl': {
         const c = t * 3.4, s = Math.sin(c);
-        P.lean = 78; P.head = -40;
-        P.nua = 40; P.nfa = 175;                       // 濕毛巾掩口鼻
-        P.fua = 8 + s * 14; P.ffa = P.fua - 4;          // 另一隻手撐地爬
-        P.nth = 4 - s * 16; P.nsh = -86; P.fth = 4 + s * 16; P.fsh = -86;
+        P.lean = 84; P.head = -52;
+        P.nua = 62 + s * 6; P.nfa = 150;                // 濕毛巾掩口鼻
+        P.fua = 14 + s * 18; P.ffa = P.fua - 2;          // 另一隻手撐地爬
+        P.nth = 6 - s * 22; P.nsh = -88 - s * 4; P.fth = 6 + s * 22; P.fsh = -88 + s * 4;
         P.ground = 'all'; P.xs = 0.12 + ((t * 0.03) % 0.7); P.dir = 1; P.props.push('towel', 'smoke'); break;
       }
       case 'point': {
